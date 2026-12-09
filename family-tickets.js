@@ -10,6 +10,11 @@
   const error = form.querySelector('[role=alert]'), cost = form.querySelector('.family-total');
   const detail = form.querySelector('.family-detail'), submit = form.querySelector('[type=submit]');
   const fields = form.elements;
+  const adultSwitch = el('button', '', 'family-retry');
+  adultSwitch.type = 'button'; adultSwitch.hidden = true;
+  root.querySelector('.family-links').prepend(adultSwitch);
+  let adultView = false;
+  adultSwitch.onclick = () => { adultView = !adultView; day = ''; render(); root.scrollIntoView({block:'start'}); };
   let slots = [], day = '', selected = null, loading = false, sending = false, attempt = '';
   const rub = n => n.toLocaleString('ru-RU') + ' ₽';
   function goal(name) {
@@ -34,18 +39,26 @@
     return x.bezSkidki && (x.kidsLeft > 0 && x.bezSkidki.kid > x.kidPrice || x.adultsLeft > 0 && x.bezSkidki.adult > x.adultPrice);
   }
   function render() {
-    const dates = new Map(slots.map(x => [x.date,x.dateText]));
-    if (!dates.has(day)) day = slots[0]?.date || '';
+    const adultSlots = slots.filter(x => !x.kidsLeft && x.adultsLeft);
+    if (!adultSlots.length) adultView = false;
+    const visible = adultView ? adultSlots : slots.filter(x => x.kidsLeft > 0);
+    adultSwitch.hidden = !adultSlots.length;
+    adultSwitch.textContent = adultView ? 'Вернуться к семейным сеансам' : 'Сеансы только со взрослыми местами';
+    adultSwitch.setAttribute('aria-pressed',String(adultView));
+    const dates = new Map(visible.map(x => [x.date,x.dateText]));
+    if (!dates.has(day)) day = (visible.find(x => x.adultsLeft > 0) || visible[0])?.date || '';
+    if (!visible.length && adultSlots.length) status.textContent = 'Детских мест пока нет. Можно проверить взрослые билеты или позвонить нам.';
+    if (visible.length && status.textContent.startsWith('Детских мест')) status.textContent = '';
     days.replaceChildren(); grid.replaceChildren();
     for (const [date,label] of dates) {
       const b = el('button',label.split(',')[0]); b.type = 'button';
-      const sale = slots.some(x => x.date === date && discounted(x));
+      const sale = visible.some(x => x.date === date && discounted(x));
       if (sale) b.append(el('span','Акция','family-day-sale'));
       b.setAttribute('aria-pressed',String(day === date)); b.setAttribute('aria-label',label + (sale ? ', есть акционные сеансы' : ''));
       b.addEventListener('click',() => { day=date; render(); days.querySelector('[aria-pressed=true]')?.focus({preventScroll:true}); });
       days.append(b);
     }
-    for (const x of slots.filter(s => s.date === day)) {
+    for (const x of visible.filter(s => s.date === day)) {
       const card = el('article',undefined,'family-slot');
       card.append(el('p',x.dateText),el('h3',x.time));
       if (discounted(x)) card.append(el('p','Акционная цена','family-discount'));
@@ -73,7 +86,16 @@
     cost.textContent='Итого ' + rub(total); return total;
   }
   function open(x) {
-    selected=x; attempt=crypto.randomUUID(); error.textContent='';
+    selected=x;
+    // Keep an identical retry on Back/reload attached to the original lead.
+    const cacheKey='mnd-family-attempt-'+city+'-'+x.id;
+    attempt=crypto.randomUUID();
+    try {
+      const earlier=JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (earlier && earlier.until>Date.now()) attempt=earlier.id;
+      else sessionStorage.setItem(cacheKey,JSON.stringify({id:attempt,until:Date.now()+900000}));
+    } catch { /* Memory-only checkout still works with storage disabled. */ }
+     error.textContent='';
     dialog.querySelector('h2').textContent=x.dateText + ' · ' + x.time;
     quantities(fields.kids,x.kidsLeft,Math.min(1,x.kidsLeft));
     quantities(fields.adults,x.adultsLeft,Math.min(1,x.adultsLeft));
