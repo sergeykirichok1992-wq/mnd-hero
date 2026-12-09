@@ -1,0 +1,47 @@
+.family-hero { position:absolute; z-index:16; left:50%; bottom:clamp(23px,6vh,64px); transform:translateX(-50%); text-align:center; width:max-content; max-width:94vw; color:white }
+.family-hero p { font:600 clamp(16px,2.4vw,25px)/1.25 "Golos Text",sans-serif; margin:0 0 10px; text-shadow:0 1px 5px #161026,0 2px 14px #161026 }
+#hero #hint {visibility:hidden}
+#prices, #class-visit, .family-repeat {scroll-margin-top:85px}
+.family-tickets,.family-class,.family-repeat,.family-dialog {font-family:"Golos Text",Arial,sans-serif; color:#272044}
+.family-tickets {background:#faf7ef; padding:clamp(40px,6vw,90px) 0}
+.family-inner { margin:auto;width:min(94vw,1720px);box-sizing:border-box;padding-inline:clamp(8px,2.5vw,46px) }
+.family-tickets h2,.family-class h2 {margin:0 0 .28em;font-size:clamp(31px,4.6vw,70px);font-weight:750;line-height:1.04;letter-spacing:-.035em;color:#302150}
+.family-intro {margin:0 0 24px;font-size:clamp(16px,1.5vw,22px);line-height:1.5}
+.family-days {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 25px}
+.family-days button,.family-retry,.family-close {font:inherit;cursor:pointer;background:transparent;color:inherit}
+.family-days button {border:1px solid #b5a9bd;padding:9px 14px;border-radius:22px;font-weight:600;min-height:44px}
+.family-days button[aria-pressed=true] {background:#39244f;border-color:#39244f;color:white}
+.family-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:14px}
+.family-slot {background:white;border:1px solid #ded5c7;border-radius:18px;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;align-items:flex-start;max-width:560px;box-sizing:border-box;width:100%}
+.family-slot h3 {margin:3px 0 9px;color:#31234d;font-size:clamp(27px,2.6vw,41px);line-height:1.1;font-variant-numeric:tabular-nums}
+.family-slot p {line-height:1.45;margin:2px 0;font-size:16px}
+.family-slot del {color:#625d68;font-size:.9em;margin-inline-end:.4em}
+.family-discount {color:#912945;font-weight:700}
+.family-slot .family-left {margin:12px 0 17px;color:#534765}
+.family-slot .zs-btn {margin-top:auto}
+.family-links {margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.family-links a,.family-class summary,.family-dialog a,.family-retry,.family-fallback {color:#513167;text-underline-offset:3px}
+.family-status {margin:12px 0;line-height:1.5}.family-status:empty {display:none}
+.family-repeat,.family-class {background:#fcf9f3;text-align:center;padding:clamp(22px,3vw,48px) 4vw}
+.family-class summary {cursor:pointer;font-size:clamp(18px,2.1vw,30px);font-weight:700;padding:10px}
+.family-class[open] {padding-inline:0}.family-class[open] summary {margin-bottom:20px}
+.family-class .family-links {justify-content:center}
+.family-class > section {text-align:initial}
+.family-dialog {width:min(510px,94vw);max-height:88dvh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:22px;background:#fffcf6;padding:clamp(20px,4vw,32px);box-shadow:0 12px 55px #1e183447}
+.family-dialog::backdrop {background:#17112fc9}
+.family-dialog h2 {margin:0 46px 8px 0;font-size:clamp(23px,3vw,32px);line-height:1.15}
+.family-dialog p {margin:9px 0;line-height:1.4}
+.family-dialog label {font-size:15px;font-weight:600;display:grid;gap:4px;margin-top:10px}
+.family-dialog input:not([type=checkbox]),.family-dialog select {box-sizing:border-box;width:100%;padding:10px 12px;min-height:44px;border:1px solid #ad9eb0;border-radius:9px;background:#fff;color:#2e2144;font:inherit;font-size:16px}
+.family-counts {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.family-dialog .family-consent {display:block;font-weight:400;line-height:1.4;font-size:14px;margin:12px 0}
+.family-consent input {accent-color:#513167}
+.family-dialog .family-total {border-top:1px solid #d5c9d6;padding-top:12px;font-size:20px;font-weight:700}
+.family-close {position:absolute;right:12px;top:10px;border:0;font-size:26px;min-width:44px;height:44px}
+.family-dialog [role=alert] {color:#922b36;font-weight:600}
+.family-dialog .family-trap {display:none}
+#zsForm .zs-f:has(#zsSeg),#zsForm .onl-block {display:none}
+.family-hero a:focus-visible,.family-tickets :focus-visible,.family-dialog :focus-visible,.family-class summary:focus-visible {outline:3px solid #5266ac;outline-offset:3px}
+@media(max-width:680px){.family-inner{width:100%;padding:0 16px}.family-days{flex-wrap:nowrap;overflow-x:auto;padding:5px 2px 9px}.family-days button{flex:none}.family-slot{max-width:none}.family-hero{bottom:max(28px,6vh)}.family-tickets h2{max-width:16ch}.family-tickets .zs-btn,.family-dialog .zs-btn{font-size:16px}}
+.family-day-sale {font-size:11px;font-weight:700;color:#982347;margin-left:6px;vertical-align:middle}
+.family-days [aria-pressed=true] .family-day-sale {color:#ffd4ad}
