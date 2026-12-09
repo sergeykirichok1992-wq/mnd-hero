@@ -381,6 +381,12 @@ html.touch .stage{height:100vh; height:100svh}
   width:16.5239cqw; left:5.363cqw; top:min(calc(50cqh + 0.3092 * max(100cqh, 177.778cqw) - 12.3432cqw), calc(100svh - 8.3vw - 12px - 0.023 * max(100cqh, 177.778cqw) - 12.3432cqw - 8.1538cqw))}
 .st-mk4{width:17.3965vw; left:77.0737vw; top:min(calc(50vh + 0.3085 * max(100vh, 177.778vw) - 11.1116vw), calc(100vh - 8.3vw - 12px - 0.0237 * max(100vh, 177.778vw) - 11.1116vw - 8.1538vw));
   width:17.3965cqw; left:77.0737cqw; top:min(calc(50cqh + 0.3085 * max(100cqh, 177.778cqw) - 11.1116cqw), calc(100svh - 8.3vw - 12px - 0.0237 * max(100cqh, 177.778cqw) - 11.1116cqw - 8.1538cqw))}
+/* У подписи сохраняем две строки рисунка; даты в средней строке теперь текстовые. */
+.tym-tekst img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 39%,transparent 39%,transparent 74%,#000 74%);
+  mask-image:linear-gradient(to bottom,#000 39%,transparent 39%,transparent 74%,#000 74%)}
+.tym-tekst span{position:absolute;left:0;right:0;top:56%;transform:translateY(-50%);
+  text-align:center;white-space:nowrap;color:#ffe599;font:bold 3.6vw/1 Georgia,serif;font-size:3.6cqw}
 .tym-tekst{position:absolute; height:auto;
   width:60.4134vw; left:19.8904vw; top:min(calc(50vh + 0.3322 * max(100vh, 177.778vw) - 8.1538vw), calc(100vh - 8.3vw - 12px - 8.1538vw - 8.1538vw));
   width:60.4134cqw; left:19.8904cqw; top:min(calc(50cqh + 0.3322 * max(100cqh, 177.778cqw) - 8.1538cqw), calc(100svh - 8.3vw - 12px - 8.1538cqw - 8.1538cqw))}
@@ -9666,7 +9672,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           "name": "А если не наберётся 20 детей?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Есть два пути, и оба рабочие: Если детей 16-19 , вы можете приехать к нам в январе по той же цене - мы добавим в вашу группу около 10 ребят из другой не собравшейся группы. Или выкупить 20 детских билетов , даже если детей меньше, и пойти своей маленькой группой на выбранную дату. Предоплата 5000 ₽ возвратная в течение 5 дней с момента внесения. Поэтому за эти пять дней лучше окончательно понять, наберётся ли 20 детей."
+            "text": "Вы можете выкупить 20 детских билетов, даже если детей меньше, и пойти своей маленькой группой на выбранную дату. Предоплата 5000 ₽ возвратная в течение 5 дней с момента внесения. Поэтому за эти пять дней лучше окончательно понять, наберётся ли 20 детей."
           }
         },
         {
@@ -9863,7 +9869,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 
 <header class="nav" id="nav">
   <div class="brand">МНД 2026-2027</div>
-  <span class="navinfo">Ставрополь, ул. Росгипрозем, 291<b>·</b><i>27 ноября - 10 января</i></span>
+  <span class="navinfo">Ставрополь, ул. Росгипрозем, 291<b>·</b><i>27 ноября - 30 декабря</i></span>
   <a class="navlink" href="propusk.html?p=tayna">Сделать пропуск</a>
   <span class="navtels"><a class="navtel" href="tel:+79873962000">+7 (987) 396-20-00</a><a class="navtel" href="tel:+79994447569">+7 (999) 444-75-69</a></span>
   <a class="zs-btn zs-btn--ghost zs-btn--ghost-purple" href="https://max.ru/id910314959705_bot" data-mx-bot target="_blank" rel="noopener">
@@ -9900,11 +9906,11 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       <div class="rule"></div>
       <ul class="facts">
         <li>ул. Росгипрозем, 291</li>
-        <li>27 ноября — 10 января</li>
+        <li>27 ноября - 30 декабря</li>
         <li>Детям 4+</li>
       </ul>
     </div>
-    <div class="tym tym--tekst"><img class="tym-tekst" id="tymTekst" alt="Снова в Ставрополе! Весь декабрь и январские каникулы. Совсем новая программа!"></div>
+    <div class="tym tym--tekst"><div class="tym-tekst" role="img" aria-label="Снова в Ставрополе! С 27 ноября по 30 декабря. Совсем новая программа!"><img id="tymTekst" alt=""><span aria-hidden="true">С 27 ноября по 30 декабря</span></div></div>
     <div class="hint" id="hint">Крути вниз<i></i></div>
   </div>
 </section>
@@ -10663,7 +10669,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     <ul class="dk-list">
       <li><span class="dk-ico" aria-hidden="true">🐣</span>Для детей от 4 до 11 лет</li>
       <li><span class="dk-ico" aria-hidden="true">📍</span>Ставрополь, ул. Росгипрозем 291</li>
-      <li><span class="dk-ico" aria-hidden="true">📅</span>Ежедневно с 27 ноября по 10 января</li>
+      <li><span class="dk-ico" aria-hidden="true">📅</span>С 27 ноября по 30 декабря</li>
       <li><span class="dk-ico" aria-hidden="true">🕐</span>С 09:00 до 21:30</li>
       <li><span class="dk-ico" aria-hidden="true">⏳</span>Продолжительность: 1 час 20 минут</li>
       <li><span class="dk-ico" aria-hidden="true">🎁</span>Спецусловия для групп от 20 детей</li>
@@ -10673,7 +10679,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     <ul class="dkp">
       <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="4.9" r="2.5"/><path d="M5.2 8.6 9 11.2h6l3.8-2.6"/><path d="M9 11.2v4.4L7.6 21M15 11.2v4.4l1.4 5.4M9 15.6h6"/></svg></span><span class="dkp-cap">Для детей <b>от&nbsp;4 до&nbsp;11&nbsp;лет</b></span></li>
       <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.4s-6.6-6.1-6.6-11.3a6.6 6.6 0 0 1 13.2 0c0 5.2-6.6 11.3-6.6 11.3z"/><circle cx="12" cy="10.1" r="2.4"/></svg></span><span class="dkp-cap"><b>Ставрополь</b>, ул.&nbsp;Росгипрозем&nbsp;291</span></li>
-      <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M7.6 13.5h.01M12 13.5h.01M16.4 13.5h.01M7.6 17h.01M12 17h.01M16.4 17h.01"/></svg></span><span class="dkp-cap"><b>С&nbsp;27&nbsp;ноября по&nbsp;10&nbsp;января</b> (каждый день)</span></li>
+      <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M7.6 13.5h.01M12 13.5h.01M16.4 13.5h.01M7.6 17h.01M12 17h.01M16.4 17h.01"/></svg></span><span class="dkp-cap"><b>С&nbsp;27&nbsp;ноября по&nbsp;30&nbsp;декабря</b></span></li>
       <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.7"/><path d="M12 6.9V12l3.4 2.3"/></svg></span><span class="dkp-cap"><b>С&nbsp;09:00 до&nbsp;21:30</b></span></li>
       <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.2 3h11.6M6.2 21h11.6"/><path d="M7.6 3c0 4.4 4.4 6.2 4.4 9s-4.4 4.6-4.4 9M16.4 3c0 4.4-4.4 6.2-4.4 9s4.4 4.6 4.4 9"/><path d="M9.2 19.4c.9-.9 1.8-1.3 2.8-1.3s1.9.4 2.8 1.3"/></svg></span><span class="dkp-cap">Продолжительность: <b>1&nbsp;час 20&nbsp;минут</b></span></li>
       <li class="dkp-i"><span class="dkp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8.6" cy="7.6" r="2.7"/><circle cx="16.4" cy="8.8" r="2.2"/><path d="M3.2 19.6c.5-3.6 2.7-5.6 5.4-5.6s4.9 2 5.4 5.6"/><path d="M14.2 14.6c.7-.4 1.4-.6 2.2-.6 2.3 0 3.9 1.8 4.4 5"/></svg></span><span class="dkp-cap">Организованная группа&nbsp;- <b>от&nbsp;20&nbsp;детей</b></span></li>
@@ -14111,12 +14117,6 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           <li class="pr-d"><i aria-hidden="true"></i>10&nbsp;дек <span>(чт)</span></li>
           <li class="pr-d"><i aria-hidden="true"></i>14&nbsp;дек <span>(пн)</span></li>
         </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>6&nbsp;янв <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>7&nbsp;янв <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>8&nbsp;янв <span>(пт)</span></li>
-        </ul>
         <div class="pr-price">
           <div class="pr-plate">
             <p class="pr-lab">Сейчас</p>
@@ -14139,11 +14139,6 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           <li class="pr-d"><i aria-hidden="true"></i>22&nbsp;дек <span>(вт)</span></li>
           <li class="pr-d"><i aria-hidden="true"></i>23&nbsp;дек <span>(ср)</span></li>
           <li class="pr-d"><i aria-hidden="true"></i>30&nbsp;дек <span>(ср)</span></li>
-        </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>9&nbsp;янв <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>10&nbsp;янв <span>(вс)</span></li>
         </ul>
         <div class="pr-price">
           <div class="pr-plate">
@@ -14168,12 +14163,6 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           <li class="pr-d"><i aria-hidden="true"></i>27&nbsp;дек <span>(вс)</span></li>
           <li class="pr-d"><i aria-hidden="true"></i>28&nbsp;дек <span>(пн)</span></li>
           <li class="pr-d"><i aria-hidden="true"></i>29&nbsp;дек <span>(вт)</span></li>
-        </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>3&nbsp;янв <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>4&nbsp;янв <span>(пн)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>5&nbsp;янв <span>(вт)</span></li>
         </ul>
         <div class="pr-price">
           <div class="pr-plate">
@@ -14203,7 +14192,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
         </div>
       </div>
 
-      <p class="pr-fine">31 декабря, 1 и 2 января мы не работаем. В других городах календарь дат тот же, а цены свои&nbsp;- они на страницах этих городов.</p>
+      <p class="pr-fine">Последняя дата в Ставрополе - 30 декабря.</p>
     </div>
 
     <div class="pr-send">
@@ -14392,8 +14381,6 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
               <span class="kv-tick" aria-hidden="true"></span>Середина декабря</label>
             <label class="zs-opt kv-opt"><input type="checkbox" value="Конец декабря">
               <span class="kv-tick" aria-hidden="true"></span>Конец декабря</label>
-            <label class="zs-opt kv-opt"><input type="checkbox" value="Январь">
-              <span class="kv-tick" aria-hidden="true"></span>Январь</label>
             <label class="zs-opt kv-opt"><input type="checkbox" value="Главное, чтобы это были выходные">
               <span class="kv-tick" aria-hidden="true"></span>Главное, чтобы это были выходные</label>
             <label class="zs-opt kv-opt"><input type="checkbox" value="Главное, чтобы это были будние дни">
@@ -15049,13 +15036,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
             <span class="qa-qt">А если не наберётся 20 детей?</span>
             <span class="qa-sign" aria-hidden="true"></span></button></h4>
           <div class="qa-wrap" id="qaA2"><div><div class="qa-a">
-            <p>Есть два пути, и оба рабочие:</p>
-            <ul>
-              <li>Если детей <b>16-19</b>, вы можете приехать к нам <b>в январе по той же цене</b>&nbsp;-
-                мы добавим в вашу группу около 10 ребят из другой не собравшейся группы.</li>
-              <li>Или <b>выкупить 20 детских билетов</b>, даже если детей меньше, и пойти
-                своей маленькой группой на выбранную дату.</li>
-            </ul>
+            <p>Вы можете <b>выкупить 20 детских билетов</b>, даже если детей меньше, и пойти своей маленькой группой на выбранную дату.</p>
             <p>Предоплата <b>5000&nbsp;₽ возвратная</b> в течение 5 дней с момента внесения.
               Поэтому за эти пять дней лучше окончательно понять, наберётся ли 20 детей.</p>
           </div></div></div>
