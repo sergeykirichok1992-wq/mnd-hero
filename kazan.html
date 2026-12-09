@@ -9109,8 +9109,8 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 @media(max-width:600px){ .zs-tels > span{flex-basis:100%} }
 </style>
 <!-- /ТЕЛЕФОНЫ ГОРОДА -->
-<link rel="stylesheet" href="family-tickets.css?v=1">
-<script defer src="family-tickets.js?v=2"></script>
+<link rel="stylesheet" href="family-tickets.css?v=calendar3">
+<script defer src="family-tickets.js?v=calendar3"></script>
 </head>
 <body>
 
@@ -9458,10 +9458,28 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
      Большое окно заявки поверх ночного неба. Поля и кнопка — из единого блока
      заявки (.zs-*), логику отправки даёт window.zsBind — своей у экрана нет. -->
 <div id="book"><section id="prices" class="family-tickets" data-family-city="kazan" aria-labelledby="family-heading"><div class="family-inner">
-<h2 id="family-heading">Билеты для семьи в Казани</h2>
-<p class="family-intro">Выберите дату и время. В сборную группу можно прийти с ребёнком.</p>
-<nav class="family-days" aria-label="Даты сеансов"></nav><p class="family-status" role="status">Загружаем свободные сеансы…</p>
-<button type="button" class="family-retry" hidden>Обновить расписание</button><div class="family-grid"></div>
+<h2 id="family-heading">Купите билеты онлайн в комфортную сборную группу от одного ребенка</h2>
+<p class="family-intro" hidden>В декабре мест нет. Остались только январские каникулы.</p>
+<p class="family-status" role="status">Загружаем расписание…</p>
+<button type="button" class="family-retry" hidden>Обновить расписание</button>
+<a class="family-jump" href="#family-all" hidden></a>
+<div class="family-board">
+  <div class="family-overview" hidden>
+    <h3>Календарь сеансов</h3>
+    <ul class="family-key" aria-label="Обозначения в календаре">
+      <li><i class="is-open"></i>Есть детские билеты</li><li><i class="is-group"></i>Весь день занят группами</li>
+      <li><i class="is-closed"></i>Нет семейной продажи</li><li><i class="is-adult"></i>Только взрослые места</li><li class="family-sale-key" hidden><b>✦</b>Есть акция</li>
+    </ul>
+    <p class="family-calendar-note">Под датой указано, сколько сеансов занято группами из общего числа.</p>
+    <p class="family-calendar-warning" hidden>Данные по группам временно недоступны.</p>
+    <div class="family-months"></div>
+  </div>
+  <div class="family-offers" id="family-all">
+    <div class="family-offer-head"><h3>Доступные сеансы</h3><span class="family-offer-count"></span></div>
+    <div class="family-grid"></div>
+    <details class="family-adult-days" hidden><summary>Сеансы только со взрослыми местами</summary><p>На отдельных сеансах взрослый билет можно купить самостоятельно. Для докупки укажите телефон предыдущего заказа.</p><div class="family-adult-list"></div></details>
+  </div>
+</div>
 <div class="family-links"><a class="family-fallback" href="https://slots.ministrynewyear.ru/bilety/kazan">Открыть онлайн-кассу</a> <a href="tel:+79101300050">Позвонить в Министерство</a></div>
 <div class="family-links"><a class="zs-btn zs-btn--ghost" href="#class-visit"><span class="zs-t">Прийти классом</span></a></div>
 <dialog class="family-dialog ym-hide-content" aria-labelledby="family-time"><button type="button" class="family-close" aria-label="Закрыть">×</button>

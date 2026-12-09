@@ -7,18 +7,6 @@
 .family-inner { margin:auto;width:min(94vw,1720px);box-sizing:border-box;padding-inline:clamp(8px,2.5vw,46px) }
 .family-tickets h2,.family-class h2 {margin:0 0 .28em;font-size:clamp(31px,4.6vw,70px);font-weight:750;line-height:1.04;letter-spacing:-.035em;color:#302150}
 .family-intro {margin:0 0 24px;font-size:clamp(16px,1.5vw,22px);line-height:1.5}
-.family-days {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 25px}
-.family-days button,.family-retry,.family-close {font:inherit;cursor:pointer;background:transparent;color:inherit}
-.family-days button {border:1px solid #b5a9bd;padding:9px 14px;border-radius:22px;font-weight:600;min-height:44px}
-.family-days button[aria-pressed=true] {background:#39244f;border-color:#39244f;color:white}
-.family-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:14px}
-.family-slot {background:white;border:1px solid #ded5c7;border-radius:18px;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;align-items:flex-start;max-width:560px;box-sizing:border-box;width:100%}
-.family-slot h3 {margin:3px 0 9px;color:#31234d;font-size:clamp(27px,2.6vw,41px);line-height:1.1;font-variant-numeric:tabular-nums}
-.family-slot p {line-height:1.45;margin:2px 0;font-size:16px}
-.family-slot del {color:#625d68;font-size:.9em;margin-inline-end:.4em}
-.family-discount {color:#912945;font-weight:700}
-.family-slot .family-left {margin:12px 0 17px;color:#534765}
-.family-slot .zs-btn {margin-top:auto}
 .family-links {margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .family-links a,.family-class summary,.family-dialog a,.family-retry,.family-fallback {color:#513167;text-underline-offset:3px}
 .family-status {margin:12px 0;line-height:1.5}.family-status:empty {display:none}
@@ -42,6 +30,61 @@
 .family-dialog .family-trap {display:none}
 #zsForm .zs-f:has(#zsSeg),#zsForm .onl-block {display:none}
 .family-hero a:focus-visible,.family-tickets :focus-visible,.family-dialog :focus-visible,.family-class summary:focus-visible {outline:3px solid #5266ac;outline-offset:3px}
-@media(max-width:680px){.family-inner{width:100%;padding:0 16px}.family-days{flex-wrap:nowrap;overflow-x:auto;padding:5px 2px 9px}.family-days button{flex:none}.family-slot{max-width:none}.family-hero{bottom:max(28px,6vh)}.family-tickets h2{max-width:16ch}.family-tickets .zs-btn,.family-dialog .zs-btn{font-size:16px}}
-.family-day-sale {font-size:11px;font-weight:700;color:#982347;margin-left:6px;vertical-align:middle}
-.family-days [aria-pressed=true] .family-day-sale {color:#ffd4ad}
+.family-tickets [hidden] {display:none!important}
+.family-tickets #family-heading {max-width:31ch;font-size:clamp(30px,3.7vw,62px);text-wrap:balance}
+.family-intro {color:#64455a;margin-top:12px}
+.family-board {display:grid;grid-template-columns:minmax(275px,.78fr) minmax(0,1.65fr);gap:clamp(26px,4.2vw,80px);align-items:start;margin-top:clamp(23px,3vw,50px)}
+.family-overview,.family-offers {min-width:0}
+.family-board h3 {margin:0;font:700 clamp(21px,2.1vw,34px)/1.15 "Golos Text",Arial,sans-serif;letter-spacing:-.03em;color:#302150}
+.family-key {display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;margin:12px 0 7px;padding:0}
+.family-key li,.family-calendar-note,.family-calendar-warning {font:400 13px/1.4 "Golos Text",Arial,sans-serif;color:#544961}
+.family-key li {display:flex;align-items:center;gap:5px}
+.family-key i {display:inline-block;width:12px;height:12px;border:1px solid #a798ac;border-radius:3px}
+.family-key .is-open,.family-month-grid .is-open {background:#d7f0dd;color:#174e2d;border-color:#94c5a1}
+.family-key .is-group,.family-month-grid .is-group {background:#695b73;color:#fff;border-color:#695b73}
+.family-key .is-adult,.family-month-grid .is-adult {background:#fce5b2;color:#684513;border-color:#d6b468}
+.family-key .is-closed,.family-month-grid .is-closed {background:#efe8e0;color:#504652;border-color:#d9cec4}
+.family-calendar-note,.family-calendar-warning {margin:8px 0}
+.family-months {display:grid;gap:14px;margin-top:15px}
+.family-month {background:#fffdfa;border:1px solid #dfd6cc;border-radius:14px;padding:clamp(10px,1.2vw,18px)}
+.family-month h4 {margin:0 0 10px;color:#31234d;font-size:19px;line-height:1.15}
+.family-month h4::first-letter {text-transform:uppercase}
+.family-month-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font-variant-numeric:tabular-nums}
+.family-weekday {font-size:12px;color:#665d6c;padding-bottom:3px}
+.family-cell {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:36px;border-radius:6px;font-size:15px;line-height:1;border:1px solid transparent;text-decoration:none}
+.family-cell-number {font-weight:650}
+.family-cell-count {font-size:10px;line-height:1.15;margin-top:2px;color:inherit}
+.family-cell.is-outside {color:#847987}
+.family-cell.is-outside .family-cell-number {font-weight:400}
+a.family-cell:hover {outline:2px solid currentColor;outline-offset:-2px}
+.family-offer-head,.family-date-head {display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.family-offer-count,.family-date-head small {font-size:14px;color:#5d5064}
+.family-offer-count {font-weight:650}
+.family-grid,.family-adult-list {display:grid;gap:24px;margin-top:16px}
+.family-day-list {scroll-margin-top:90px;padding:clamp(13px,1.5vw,24px);background:#fffdfa;border:1px solid #dfd6cc;border-radius:14px}
+.family-date-head h4 {margin:0;color:#342543;font-size:clamp(19px,1.6vw,25px);line-height:1.2}
+.family-date-head {margin-bottom:10px}
+.family-time-row {display:grid;grid-template-columns:minmax(49px,.7fr) minmax(72px,1fr) minmax(72px,1fr) clamp(92px,8vw,140px);align-items:center;gap:5px 10px;padding:8px 0;border-top:1px solid #e8dfd7;font-variant-numeric:tabular-nums}
+.family-table-head {padding:2px 0 5px;border:0;color:#635767;font-size:13px;font-weight:550}
+.family-time-row:last-child {padding-bottom:0}
+.family-time-row .zs-btn {justify-self:end}
+.family-start,.family-fare {display:grid;gap:2px;justify-items:start;min-width:0}
+.family-fare strong,.family-start strong {font-size:clamp(16px,1.4vw,21px);line-height:1.2;white-space:nowrap;color:#352745}
+.family-fare del,.family-fare small {font-size:13px;color:#665b6a}
+.family-start small {font-size:12px;font-weight:700;color:#982347}
+.family-adult-days {margin-top:20px}
+.family-adult-days summary,.family-retry {color:#513167;font:600 16px/1.4 "Golos Text",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.family-retry {background:none;border:0;padding:4px 0}
+.family-adult-days p {font-size:14px}
+.family-dialog .family-close {background:transparent;color:#423449;cursor:pointer}
+@media(min-width:1450px){.family-board{grid-template-columns:minmax(330px,.63fr) minmax(0,1.7fr)}}
+@media(max-width:819px){.family-board{display:block}.family-offers{margin-top:24px}.family-months{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.family-grid{gap:14px}}
+@media(max-width:580px){.family-inner{width:100%;padding:0 16px}.family-months{grid-template-columns:1fr}.family-month{padding:10px}.family-cell{min-height:32px}.family-day-list{padding:11px}.family-time-row{grid-template-columns: .65fr .9fr .9fr 80px;gap:4px}.family-time-row .zs-btn{min-width:0;padding-inline:12px}.family-table-head,.family-fare small,.family-fare del{font-size:12px}.family-date-head small{font-size:12px}.family-close{color:inherit}.family-hero{bottom:max(28px,6vh)}.family-tickets .zs-btn,.family-dialog .zs-btn{font-size:16px}.family-fare strong{font-size:15px}}
+@media(max-width:350px){.family-inner{padding-inline:10px}.family-time-row .zs-btn{padding-inline:8px}.family-day-list{padding:9px}.family-fare strong{font-size:14px}}
+
+.family-jump {display:none;color:#513167;font-weight:650;text-underline-offset:3px}
+#family-all {scroll-margin-top:85px}
+.family-cell.has-sale {position:relative}
+.family-cell.has-sale::after {content:"✦";position:absolute;top:2px;right:2px;font-size:10px;line-height:1;color:#74324a}
+.family-sale-key b {color:#74324a}
+@media(max-width:819px){.family-jump:not([hidden]){display:inline-block}}
