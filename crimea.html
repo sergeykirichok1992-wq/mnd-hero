@@ -10717,7 +10717,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 
   <!-- Тон поля каждой карточки (--tint) привязан к МЕСТУ в ряду, а не к карточке:
        лестница «золотого угла» шагом 137,5° от 222 — 222, 0, 137, 275, 52, 190,
-       327, 105, 242, 20, 158, 295, 72, 210, 347, 125. Переставляешь карточки — разложи её заново
+       327, 105, 242, 20, 158, 295, 72, 210, 347. Переставляешь карточки — разложи её заново
        сверху вниз, иначе рядом встанут два поля одного цвета.
        → sayt-nn/ustroystvo.md, «Тон карточки привязан к МЕСТУ» -->
   <div class="pgs-row">
@@ -11001,27 +11001,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
         </div>
         <div class="pg-tag">Входит в программу</div>
       </article>
-      <article class="pg" data-shots="karta/k15/01.webp,karta/k15/02.webp" style="--tint:347">
-        <div class="pg-shot">
-          <div class="pg-win"><img class="on" src="karta/k15/01.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
-        <svg class="pg-frame" viewBox="0 0 899 899" aria-hidden="true" focusable="false">
-          <g style="filter:drop-shadow(14px 2px 15px rgba(126,16,8,.46)) drop-shadow(0 0 9px rgba(90,12,6,.30))">
-            <rect x="0" y="0" width="899" height="899" rx="46" ry="46"
-                  fill="none" stroke="url(#pgCandy)" stroke-width="15"/>
-          </g>
-          <rect x="-80" y="-80" width="1059" height="1059" fill="#4A0A05" mask="url(#pgLo2)" opacity=".18"/>
-          <rect x="-80" y="-80" width="1059" height="1059" fill="#4A0A05" mask="url(#pgLo)"  opacity=".26"/>
-          <rect x="-80" y="-80" width="1059" height="1059" fill="#fff"    mask="url(#pgHi2)" opacity=".40"/>
-          <rect x="-80" y="-80" width="1059" height="1059" fill="#fff"    mask="url(#pgHi)"  opacity=".75"/>
-        </svg>
-        </div>
-        <div class="pg-panel">
-          <h3 class="pg-t">Колпаки и бейджи для красивых фото</h3>
-          <p class="pg-p">На все время пребывания в Министерстве Новогодних Дел детям раздадим специальные астрономические бейджики-пропуски, а на карамельном мастер-классе - гигиенические шапочки и колпаки карамельщиков для красоты.</p>
-        </div>
-        <div class="pg-tag">Входит в программу</div>
-      </article>
-      <article class="pg" data-shots="karta/k2/08.webp,karta/k2/01.webp,karta/k2/02.webp,karta/k2/03.webp,karta/k2/04.webp,karta/k2/05.webp,karta/k2/06.webp,karta/k2/07.webp,karta/k2/09.webp" style="--tint:125">
+      <article class="pg" data-shots="karta/k2/08.webp,karta/k2/01.webp,karta/k2/02.webp,karta/k2/03.webp,karta/k2/04.webp,karta/k2/05.webp,karta/k2/06.webp,karta/k2/07.webp,karta/k2/09.webp" style="--tint:347">
         <div class="pg-shot">
           <div class="pg-win"><img class="on" src="karta/k2/08.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
         <svg class="pg-frame" viewBox="0 0 899 899" aria-hidden="true" focusable="false">
@@ -11198,10 +11178,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 
    ШИРИНА БЛОКА. Основа — ширина одной карточки (та же формула `--w`, что
    у `.pg`), а `flex-grow` растягивает блок на всё, что осталось в последнем
-   ряду. Карточек шестнадцать (с 23.09.2026, первой встала ракета), поэтому
-   на четырёх колонках и на двух ряды сходятся без остатка и блок встаёт
-   своей строкой во всю ширину (так же на телефоне), а на трёх колонках
-   в последнем ряду одна карточка и блок на две клетки. Минус 2 px
+   ряду. Минус 2 px
    в основе — запас на округление: без него блок мог не влезть в ряд и уехать
    ниже. ВЫСОТА — как у карточек этого ряда (`align-self:stretch`).
 
