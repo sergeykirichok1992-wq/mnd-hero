@@ -9223,6 +9223,8 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 @media(max-width:600px){ .zs-tels > span{flex-basis:100%} }
 </style>
 <!-- /ТЕЛЕФОНЫ ГОРОДА -->
+<link rel="stylesheet" href="family-tickets.css?v=1">
+<script defer src="family-tickets.js?v=2"></script>
 </head>
 <body>
 
@@ -9231,8 +9233,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
   <span class="navinfo">Симферополь, с. Новопавловка, Севастопольская, 134<b>·</b><i>27 ноября - 10 января</i></span>
   <a class="navlink" href="propusk.html">Сделать пропуск</a>
   <span class="navtels"><a class="navtel" href="tel:+79100077949">+7 (910) 007-79-49</a><a class="navtel" href="tel:+79852199920">+7 (985) 219-99-20</a></span>
-  <a class="zs-btn zs-btn--ghost zs-btn--ghost-purple" href="https://max.ru/id910314959705_bot" data-mx-bot target="_blank" rel="noopener">
-    <span class="zs-t">Написать в МАХ</span></a>
+  <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
 </header>
 
 <section id="hero">
@@ -9256,7 +9257,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     <div class="side left" id="sideL">
       <div class="season">Сезон</div>
       <div class="years"><span class="fill">2026</span><span class="outline">2027</span></div>
-      <div class="kicker">Экскурсия-шоу</div>
+      <div class="kicker">Семейная экскурсия-шоу</div>
     </div>
     <div class="side right" id="sideR">
       <div class="city">Крым</div>
@@ -9267,6 +9268,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
         <li>Детям 4+</li>
       </ul>
     </div>
+    <div class="family-hero"><p>Билеты на семейные сеансы</p><a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a></div>
     <div class="hint" id="hint">Крути вниз<i></i></div>
   </div>
 </section>
@@ -9282,7 +9284,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
   <div class="cr-cont">
 
     <div class="cr-n">
-      <h1 class="cr-t cr-h2" id="crT2"><span class="cr-red"><strong>ГРАНДИОЗНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ&nbsp;</strong></span><span class="cr-blue"><strong>ДЛЯ ШКОЛЬНИКОВ</strong></span><span class="cr-blue"><strong>,</strong></span><span class="cr-red"><strong>&nbsp;</strong></span><span class="cr-blue"><strong>АНАЛОГОВ КОТОРОМУ НЕТ В РОССИИ!&nbsp;</strong></span></h1>
+      <h1 class="cr-t cr-h2" id="crT2"><span class="cr-red"><strong>ГРАНДИОЗНОЕ НОВОГОДНЕЕ МЕРОПРИЯТИЕ&nbsp;</strong></span><span class="cr-blue"><strong>ДЛЯ ДЕТЕЙ И РОДИТЕЛЕЙ</strong></span><span class="cr-blue"><strong>,</strong></span><span class="cr-red"><strong>&nbsp;</strong></span><span class="cr-blue"><strong>АНАЛОГОВ КОТОРОМУ НЕТ В РОССИИ!&nbsp;</strong></span></h1>
     </div>
 
     <div style="height:calc(44 * var(--u))"></div>
@@ -9529,7 +9531,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       <li><span class="dk-ico" aria-hidden="true">📅</span>Ежедневно с 27 ноября по 10 января</li>
       <li><span class="dk-ico" aria-hidden="true">🕐</span>С 09:00 до 21:30</li>
       <li><span class="dk-ico" aria-hidden="true">⏳</span>Продолжительность: 1 час 20 минут</li>
-      <li><span class="dk-ico" aria-hidden="true">🎁</span>Спецусловия для групп от 20 детей</li>
+      <li><span class="dk-ico" aria-hidden="true">🎁</span>Билеты для детей и взрослых</li>
     </ul>
     <!-- ТЕЛЕФОН: плашка из семи пунктов. Подписи - городские, свои у каждой
          страницы; жирным выделена суть строки. На широком экране её нет. -->
@@ -9545,7 +9547,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     <!-- кнопка осталась только для телефона: на широком экране её в макете нет.
          Она общая для всего сайта (.zs-btn) и открывает общее окно заявки:
          всё, что для этого нужно, — атрибут data-zs с меткой места. -->
-    <div class="dk-cta"><button class="zs-btn zs-btn--lg" type="button" data-zs="4-й экран"><span class="zs-t">Оставить заявку</span></button></div>
+    <div class="dk-cta"><a class="zs-btn zs-btn--lg" href="#prices"><span class="zs-t">Выбрать сеанс</span></a></div>
   </div>
 </section>
 
@@ -9894,118 +9896,24 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 <!-- ==================== ЭКРАН 5: бронь по стартовым ценам ====================
      Большое окно заявки поверх ночного неба. Поля и кнопка — из единого блока
      заявки (.zs-*), логику отправки даёт window.zsBind — своей у экрана нет. -->
-<section class="cr bk" id="book" aria-labelledby="bkT">
-  <canvas class="bk-sky" id="bkSky" aria-hidden="true"></canvas>
-  <div class="bk-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="bk-grain" aria-hidden="true"></div>
-  <div class="cr-cont">
-   <div class="bk-hold">
-    <div class="bk-card">
-      <div class="bk-card-sky" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="bk-eyebrow">Сезон 2026/27 · Крым</p>
-      <h2 class="bk-t" id="bkT">Забронируйте лучшие даты<br class="bk-br"> <b>по стартовым ценам</b></h2>
-      <p class="zs-price">от <b>1290 руб</b> до <b>1690 руб</b> для групп</p>
-      <p class="bk-lede">Мы перезвоним Вам в течение <b>30&nbsp;минут</b>, предложим лучшие даты
-        и цены, а также <b>отправим в <span class="mx">МАХ</span></b> или ТГ
-        шаблон с полным инфо для родительского чата</p>
-
-      <form class="bk-form" id="bkForm" novalidate>
-        <div class="bk-grid">
-          <div class="bk-f">
-            <label class="zs-lab" for="bkName">Ваше имя</label>
-            <input class="zs-inp" id="bkName" name="name" type="text" autocomplete="given-name"
-                   placeholder="Как к вам обращаться" maxlength="60">
-          </div>
-          <div class="bk-f">
-            <label class="zs-lab" for="bkPhone">Ваш телефон <span class="zs-req" aria-hidden="true">*</span></label>
-            <input class="zs-inp" id="bkPhone" name="phone" type="tel" inputmode="tel"
-                   autocomplete="tel" placeholder="+7 (___) ___-__-__"
-                   aria-describedby="bkErrPhone" required>
-            <p class="zs-err" id="bkErrPhone" data-for="phone" hidden>Проверьте номер: нужно 11 цифр</p>
-          </div>
-          <!-- город обязателен: от него зависит воронка в CRM. Ярославля и
-               Екатеринбурга нет намеренно — они у партнёра по франшизе -->
-          <div class="bk-f">
-            <label class="zs-lab" for="bkCity">Город <span class="zs-req" aria-hidden="true">*</span></label>
-            <select class="zs-inp zs-sel" id="bkCity" name="city" aria-describedby="bkErrCity" required>
-              <option value="" disabled selected>Выберите город</option>
-              <option>Крым</option>
-              <option>Нижний Новгород</option>
-              <option>Казань</option>
-              <option>Ставрополь</option>
-              <option>Тюмень</option>
-            </select>
-            <p class="zs-err" id="bkErrCity" data-for="city" hidden>Выберите город</p>
-          </div>
-          <div class="bk-f bk-f--kind">
-            <span class="zs-lab" id="bkKindLab">Как планируете прийти</span>
-            <div class="zs-seg" role="radiogroup" aria-labelledby="bkKindLab">
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Индивидуальное">
-                Индивидуально<em>семьёй, с друзьями</em>
-              </label>
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Групповое">
-                Группой<em>класс, от 20 детей</em>
-              </label>
-            </div>
-            <p class="zs-err" data-for="visit" hidden>Выберите один из двух вариантов</p>
-          </div>
-          <!-- промокод: необязательный, появляется после выбора «Группой». Проверяет его сервер
-               (schedule-app/src/lib/promo-amo.ts), отсюда уезжает как есть -->
-          <div class="bk-f zs-promo" data-zs-promo hidden>
-            <label class="zs-lab" for="bkPromo">Промокод</label>
-            <input class="zs-inp" id="bkPromo" name="promo" type="text" inputmode="numeric"
-                   autocomplete="off" maxlength="20" placeholder="6 цифр" aria-describedby="bkPromoHint">
-            <p class="zs-hint" id="bkPromoHint">Прошлогодние промокоды не действуют</p>
-          </div>
-        </div>
-        <div class="bk-send">
-          <button class="zs-btn zs-btn--lg" type="submit"><span class="zs-t">Забронировать дату</span></button>
-          <p class="zs-fine">Нажимая кнопку, вы соглашаетесь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a>
-            и на звонок от менеджера. Телефон нужен только для связи по заявке.<br><a href="politika-crimea.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
-          <p class="zs-tels"><span>Или позвоните:</span><a href="tel:+79100077949">+7 (910) 007-79-49</a><a href="tel:+79852199920">+7 (985) 219-99-20</a><a href="tel:+79994447569">+7 (999) 444-75-69</a></p>
-        </div>
-        <!-- КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-        <div class="onl-f" data-onl-box hidden>
-          <p class="onl-or" aria-hidden="true">или</p>
-          <button class="zs-btn zs-btn--ghost" type="button" data-onl><span class="zs-t">Купить билет онлайн</span></button>
-          <p class="onl-note"><b>Только для малых семейных групп (сборных)</b> - до&nbsp;15&nbsp;детей из разных семей.
-            Класс и другие организованные группы - через заявку выше.</p>
-        </div>
-        <!-- /КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-      </form>
-
-      <div class="bk-done" id="bkDone" tabindex="-1" hidden>
-        <div class="bk-seal seal-alert" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4.6c1.6 0 2.8 1.3 2.7 2.9l-.9 12.1c-.07 1-.86 1.7-1.8 1.7s-1.73-.7-1.8-1.7l-.9-12.1c-.1-1.6 1.1-2.9 2.7-2.9z"/><circle cx="16" cy="26" r="2.5"/></svg>
-        </div>
-        <h3 class="bk-done-h">Внимание! Важно! 👇</h3>
-        <p class="bk-lede mx-big">Чтобы менеджер смог Вам написать (отправить
-          программу, даты, цены, выставить счёт) и держать связь в переписке,
-          <b>запустите бот в <span class="mx">МАХ</span></b>&nbsp;- это
-          официальный канал связи без блокировок и т.д.</p>
-        <!-- Ссылки на бота пока нет: href оставлен заглушкой, адрес подставит
-             скрипт «ССЫЛКА НА БОТА В МАХ» перед </body> - он один на все четыре
-             экрана «заявка принята». Появится адрес - вписать его ТАМ, в одну
-             строку, а не сюда по четырём местам. -->
-        <div class="mx-cta">
-          <a class="zs-btn zs-btn--purple" data-mx-bot href="#" target="_blank" rel="noopener">
-            <span class="zs-t">Перейти в МАХ</span>
-            <i class="pd-i mx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        </div>
-        <p class="mx-note">Также в боте есть ответы на все возможные вопросы</p>
-      </div>
-    </div>
-
-    <!-- Сатурн и комета. Пусто намеренно: обе картинки создаёт скрипт экрана
-         и только на компьютере — телефону они не показываются и качать их
-         ему незачем. -->
-    <div class="bk-deco" id="bkDeco" aria-hidden="true"></div>
-   </div>
-  </div>
-
-</section>
+<div id="book"><section id="prices" class="family-tickets" data-family-city="crimea" aria-labelledby="family-heading"><div class="family-inner">
+<h2 id="family-heading">Билеты для семьи в Крыму</h2>
+<p class="family-intro">Выберите дату и время. В сборную группу можно прийти с ребёнком.</p>
+<nav class="family-days" aria-label="Даты сеансов"></nav><p class="family-status" role="status">Загружаем свободные сеансы…</p>
+<button type="button" class="family-retry" hidden>Обновить расписание</button><div class="family-grid"></div>
+<div class="family-links"><a class="family-fallback" href="https://slots.ministrynewyear.ru/bilety/crimea">Открыть онлайн-кассу</a> <a href="tel:+79100077949">Позвонить в Министерство</a></div>
+<div class="family-links"><a class="zs-btn zs-btn--ghost" href="#class-visit"><span class="zs-t">Прийти классом</span></a></div>
+<dialog class="family-dialog ym-hide-content" aria-labelledby="family-time"><button type="button" class="family-close" aria-label="Закрыть">×</button>
+<h2 id="family-time">Ваш сеанс</h2><p>Семейная экскурсия в Крыму</p>
+<form><div class="family-counts"><label>Детей<select name="kids"></select></label><label>Взрослых<select name="adults"></select></label></div>
+<p class="family-detail"></p><p class="family-total" aria-live="polite"></p>
+<label>Ваше имя<input name="buyer" maxlength="60" minlength="2" autocomplete="given-name" required></label>
+<label>Телефон<input type="tel" name="phone" maxlength="30" autocomplete="tel" required></label>
+<label>Почта для билетов<input type="email" name="email" maxlength="120" autocomplete="email" required></label>
+<label class="family-trap" aria-hidden="true">Сайт<input name="website" autocomplete="off" tabindex="-1"></label>
+<label class="family-consent"><input type="checkbox" name="consent" required> Соглашаюсь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a> для оформления билетов и связи по заявке.</label>
+<p role="alert"></p><button class="zs-btn" type="submit"><span class="zs-t">Перейти к оплате</span></button></form></dialog>
+</div></section></div>
 
 
 <!-- ==================== ЭКРАН 6: «Звёздная смена» ====================
@@ -10036,8 +9944,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           технологичным, красивым и необычайно интересным!</p>
 
         <p class="sm-send">
-          <button class="zs-btn sm-cta" type="button" data-zs="6-й экран, «Забронировать миссию»">
-            <span class="zs-t">Забронировать миссию!</span></button>
+          <a class="zs-btn sm-cta" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
         </p>
       </div>
     </div>
@@ -10526,8 +10433,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       где дети хотя бы допускают мысль «А вдруг здесь всё по-настоящему?»</p>
 
     <p class="kr-send">
-      <button class="zs-btn" type="button" data-zs="7-й экран, «Забронировать дату»">
-        <span class="zs-t">Забронировать дату</span></button>
+      <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
     </p>
   </div>
 </section>
@@ -10556,8 +10462,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
         alt="Бревенчатая изба: на потолке звёздное небо с планетами, по краю гирлянды, у стены телескоп и старинные звёздные карты"
         loading="lazy" decoding="async"></p>
     <p class="km-p">Космическая тематика дает нам возможность реализовать самые необычные решения - проекции, подсветки, левитирующие платформы, неон, винтажные телескопы, звездные карты и т.д..</p>
-    <p class="km-cta"><button class="zs-btn zs-btn--ghost" type="button" data-zs="8-й экран, «комната»">
-        <span class="zs-t">Оставить заявку</span></button></p>
+    <p class="km-cta"><a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a></p>
   </div>
 </section>
 
@@ -11472,8 +11377,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
            прозрачная кнопка переключается на тёмное золото, а на этом поле
            она должна остаться светлой. → sayt-nn/standart-knopok.md -->
       <div class="vl-rule vl-rule--bot">
-        <button class="zs-btn zs-btn--ghost" type="button"
-                data-zs="экран флешмоба - «Хочу к вам!»"><span class="zs-t">Хочу к вам!</span></button>
+        <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
       </div>
     </div>
   </div>
@@ -11497,111 +11401,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
      до белого, а поле этого экрана и так белое.
      Все id внутри свои (sv2*): светлых форм на странице две, и повтор id
      увёл бы клик по метке в чужое поле. Скрипт - общий с нижней формой. -->
-<section class="cr sv sv--mk" id="apply-mk" aria-labelledby="sv2T">
-  <div class="sv-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="cr-cont">
-    <div class="sv-card">
-      <!-- обойма девушки: режет её ноги ровно по нижней кромке экрана.
-           Картинку внутрь кладёт скрипт и только на широком экране -->
-      <div class="sv-devhold" id="sv2DevHold" aria-hidden="true"></div>
-      <img class="sv-girl" src="v2-sv-girlyanda-1400.webp"
-           srcset="v2-sv-girlyanda-760.webp 760w, v2-sv-girlyanda-1400.webp 1400w, v2-sv-girlyanda.webp 2774w"
-           sizes="(max-width:559px) 150vw, (max-width:1279px) 94vw, min(94vw, 1400px)"
-           width="2774" height="151" loading="lazy" decoding="async" alt="" aria-hidden="true">
-      <p class="sv-eyebrow">Сезон 2026/27 · Крым</p>
-      <h2 class="sv-t" id="sv2T">Успейте забрать лучшие даты<br class="sv-br"> <b>по цене <span class="zs-mes">сентября</span>!</b></h2>
-      <p class="zs-price">от <b>1290 руб</b> до <b>1690 руб</b> для групп</p>
-      <p class="sv-lede">Мы перезвоним Вам в течение <b>30&nbsp;минут</b>, предложим лучшие даты
-        и цены, а также <b>отправим в <span class="mx">МАХ</span></b> или ТГ
-        шаблон с полным инфо для родительского чата</p>
-
-      <form class="sv-form" id="sv2Form" novalidate>
-        <div class="sv-grid">
-          <div class="sv-f">
-            <label class="zs-lab" for="sv2Name">Ваше имя</label>
-            <input class="zs-inp" id="sv2Name" name="name" type="text" autocomplete="given-name"
-                   placeholder="Как к вам обращаться" maxlength="60">
-          </div>
-          <div class="sv-f">
-            <label class="zs-lab" for="sv2Phone">Ваш телефон <span class="zs-req" aria-hidden="true">*</span></label>
-            <input class="zs-inp" id="sv2Phone" name="phone" type="tel" inputmode="tel"
-                   autocomplete="tel" placeholder="+7 (___) ___-__-__"
-                   aria-describedby="sv2ErrPhone" required>
-            <p class="zs-err" id="sv2ErrPhone" data-for="phone" hidden>Проверьте номер: нужно 11 цифр</p>
-          </div>
-          <!-- город обязателен: от него зависит воронка в CRM. Ярославля и
-               Екатеринбурга нет намеренно - они у партнёра по франшизе -->
-          <div class="sv-f">
-            <label class="zs-lab" for="sv2City">Город <span class="zs-req" aria-hidden="true">*</span></label>
-            <select class="zs-inp zs-sel" id="sv2City" name="city" aria-describedby="sv2ErrCity" required>
-              <option value="" disabled selected>Выберите город</option>
-              <option>Крым</option>
-              <option>Нижний Новгород</option>
-              <option>Казань</option>
-              <option>Ставрополь</option>
-              <option>Тюмень</option>
-            </select>
-            <p class="zs-err" id="sv2ErrCity" data-for="city" hidden>Выберите город</p>
-          </div>
-          <div class="sv-f sv-f--kind">
-            <span class="zs-lab" id="sv2KindLab">Как планируете прийти</span>
-            <div class="zs-seg" role="radiogroup" aria-labelledby="sv2KindLab">
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Индивидуальное">
-                Индивидуально<em>семьёй, с друзьями</em>
-              </label>
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Групповое">
-                Группой<em>класс, от 20 детей</em>
-              </label>
-            </div>
-            <p class="zs-err" data-for="visit" hidden>Выберите один из двух вариантов</p>
-          </div>
-          <!-- промокод: необязательный, появляется после выбора «Группой». Проверяет его сервер
-               (schedule-app/src/lib/promo-amo.ts), отсюда уезжает как есть -->
-          <div class="sv-f zs-promo" data-zs-promo hidden>
-            <label class="zs-lab" for="sv2Promo">Промокод</label>
-            <input class="zs-inp" id="sv2Promo" name="promo" type="text" inputmode="numeric"
-                   autocomplete="off" maxlength="20" placeholder="6 цифр" aria-describedby="sv2PromoHint">
-            <p class="zs-hint" id="sv2PromoHint">Прошлогодние промокоды не действуют</p>
-          </div>
-        </div>
-        <div class="sv-send">
-          <button class="zs-btn" type="submit"><span class="zs-t">Оставить заявку</span></button>
-          <p class="zs-fine">Нажимая кнопку, вы соглашаетесь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a>
-            и на звонок от менеджера. Телефон нужен только для связи по заявке.<br><a href="politika-crimea.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
-          <p class="zs-tels"><span>Или позвоните:</span><a href="tel:+79100077949">+7 (910) 007-79-49</a><a href="tel:+79852199920">+7 (985) 219-99-20</a><a href="tel:+79994447569">+7 (999) 444-75-69</a></p>
-        </div>
-        <!-- КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-        <div class="onl-f" data-onl-box hidden>
-          <p class="onl-or" aria-hidden="true">или</p>
-          <button class="zs-btn zs-btn--ghost" type="button" data-onl><span class="zs-t">Купить билет онлайн</span></button>
-          <p class="onl-note"><b>Только для малых семейных групп (сборных)</b> - до&nbsp;15&nbsp;детей из разных семей.
-            Класс и другие организованные группы - через заявку выше.</p>
-        </div>
-        <!-- /КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-      </form>
-
-      <div class="sv-done" id="sv2Done" tabindex="-1" hidden>
-        <div class="sv-seal seal-alert" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4.6c1.6 0 2.8 1.3 2.7 2.9l-.9 12.1c-.07 1-.86 1.7-1.8 1.7s-1.73-.7-1.8-1.7l-.9-12.1c-.1-1.6 1.1-2.9 2.7-2.9z"/><circle cx="16" cy="26" r="2.5"/></svg>
-        </div>
-        <h3 class="sv-done-h">Внимание! Важно! 👇</h3>
-        <p class="sv-lede mx-big">Чтобы менеджер смог Вам написать (отправить
-          программу, даты, цены, выставить счёт) и держать связь в переписке,
-          <b>запустите бот в <span class="mx">МАХ</span></b>&nbsp;- это
-          официальный канал связи без блокировок и т.д.</p>
-        <!-- адрес бота подставит скрипт «ССЫЛКА НА БОТА В МАХ» перед </body> -->
-        <div class="mx-cta">
-          <a class="zs-btn zs-btn--purple" data-mx-bot href="#" target="_blank" rel="noopener">
-            <span class="zs-t">Перейти в МАХ</span>
-            <i class="pd-i mx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        </div>
-        <p class="mx-note">Также в боте есть ответы на все возможные вопросы</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="family-repeat" id="apply-mk"><a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a></div>
 <!-- /ЭКРАН 11А -->
 
 <!-- ==================== ЭКРАН 13: КРАСИВЫЕ ЛЕДЕНЦЫ (слайдер МК) ====================
@@ -11672,8 +11472,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     </div>
 
     <div class="mk-cta">
-      <button class="zs-btn" type="button" data-zs="мастер-класс - предложение в МАХ">
-        <span class="zs-t">Получить предложение в <span class="mx">МАХ</span></span></button>
+      <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
     </div>
   </div>
 </section>
@@ -11802,11 +11601,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
          заявки с меткой места, как и кнопки «Получить предложение в МАХ»
          на соседних экранах. Появится ссылка — меняется только обработчик. -->
     <div class="vd-cta">
-      <button class="zs-btn zs-btn--blue" type="button"
-              data-zs="экран видео - получить видео в МАХ"
-              data-zs-title="Пришлём видео в МАХ"
-              data-zs-sub="Оставьте заявку - пришлём видео с наших мероприятий и ответим на все вопросы.">
-        <span class="zs-t">Получить видео в <span class="mx">МАХ</span></span></button>
+      <a class="zs-btn zs-btn--blue" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
     </div>
 
     <!-- Двадцатиминутного фильма тут нет намеренно: на старом сайте он стоит
@@ -11833,204 +11628,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
      скрипт считает все остальные) и заодно сентябрьские числа в разметке.
      Меняешь даты - правь плитки тут и календарь в business/core/pricing-logic.md,
      он общий на все шесть городов. -->
-<section class="cr pr" id="prices" aria-labelledby="prT">
-  <div class="cr-snow" aria-hidden="true"></div>
-  <div class="pr-glow" aria-hidden="true"><i></i><i></i></div>
-
-  <!-- Снегопад из процентиков (просьба Серёги 10.09.2026). Каждый значок -
-       свои четыре числа: --x место по ширине, --s кегль, --o прозрачность,
-       --dur сколько летит, --t отрицательная задержка (значок уже в пути,
-       иначе первые полминуты небо пустое). Устройство → блок «СНЕГОПАД
-       ИЗ ПРОЦЕНТИКОВ» в стилях экрана цен. -->
-  <div class="pr-perc" aria-hidden="true">
-    <i style="--x:3%;--s:12px;--o:0.87;--dur:26s;--t:-3s"></i>
-    <i style="--x:9%;--s:16px;--o:0.82;--dur:31s;--t:-17s"></i>
-    <i style="--x:15%;--s:11px;--o:0.92;--dur:23s;--t:-9s"></i>
-    <i style="--x:21%;--s:19px;--o:0.77;--dur:35s;--t:-28s"></i>
-    <i style="--x:27%;--s:14px;--o:0.87;--dur:28s;--t:-21s"></i>
-    <i style="--x:33%;--s:11px;--o:0.82;--dur:24s;--t:-5s"></i>
-    <i style="--x:39%;--s:18px;--o:0.77;--dur:33s;--t:-14s"></i>
-    <i style="--x:45%;--s:12px;--o:0.92;--dur:27s;--t:-31s"></i>
-    <i style="--x:51%;--s:15px;--o:0.82;--dur:30s;--t:-8s"></i>
-    <i style="--x:57%;--s:11px;--o:0.87;--dur:22s;--t:-19s"></i>
-    <i style="--x:63%;--s:19px;--o:0.74;--dur:36s;--t:-26s"></i>
-    <i style="--x:69%;--s:14px;--o:0.87;--dur:29s;--t:-11s"></i>
-    <i style="--x:74%;--s:12px;--o:0.82;--dur:25s;--t:-34s"></i>
-    <i style="--x:79%;--s:16px;--o:0.8;--dur:32s;--t:-2s"></i>
-    <i style="--x:84%;--s:11px;--o:0.9;--dur:24s;--t:-23s"></i>
-    <i style="--x:89%;--s:15px;--o:0.82;--dur:30s;--t:-15s"></i>
-    <i style="--x:93%;--s:12px;--o:0.87;--dur:27s;--t:-29s"></i>
-    <i style="--x:97%;--s:18px;--o:0.76;--dur:34s;--t:-6s"></i>
-  </div>
-
-  <div class="cr-cont">
-    <p class="pr-eyebrow">Крым · сезон 2026/27</p>
-    <!-- Города в заголовке нет намеренно (просьба Серёги 10.09.2026): он и так
-         стоит строкой выше, в надзаголовке «Крым · сезон 2026/27». -->
-    <h2 class="pr-t" id="prT"><span class="pr-red">Таблица цен</span><br><span class="pr-blue">на сезон 2026-2027</span></h2>
-    <p class="pr-lead">Цены указаны для <b>организованных групп</b> (класс, школа, детский сад&nbsp;- от 20 детей).
-      Цена зависит только от привлекательности даты и от того, когда вы бронируете: программа на всех датах одна и та же.</p>
-
-    <div class="pr-grid">
-      <article class="pr-card pr-card--spec" data-base="1290">
-        <h3 class="pr-name">Даты «Специальные»</h3>
-        <p class="pr-mon">Ноябрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>27&nbsp;ноя <span>(пт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>30&nbsp;ноя <span>(пн)</span></li>
-        </ul>
-        <p class="pr-mon">Декабрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>1&nbsp;дек <span>(вт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>2&nbsp;дек <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>3&nbsp;дек <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>4&nbsp;дек <span>(пт)</span></li>
-        </ul>
-        <div class="pr-price">
-          <div class="pr-plate">
-            <p class="pr-lab">Сейчас</p>
-            <p class="pr-now"><b class="pr-cur">1290&nbsp;₽</b><s class="pr-was" hidden></s></p>
-            <p class="pr-next"><span>С 15 октября</span><b>1390&nbsp;₽</b></p>
-          </div>
-        </div>
-      </article>
-      <article class="pr-card pr-card--std" data-base="1490">
-        <h3 class="pr-name">Даты «Стандарт»</h3>
-        <p class="pr-mon">Ноябрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>28&nbsp;ноя <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>29&nbsp;ноя <span>(вс)</span></li>
-        </ul>
-        <p class="pr-mon">Декабрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>7&nbsp;дек <span>(пн)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>8&nbsp;дек <span>(вт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>9&nbsp;дек <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>10&nbsp;дек <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>14&nbsp;дек <span>(пн)</span></li>
-        </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>6&nbsp;янв <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>7&nbsp;янв <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>8&nbsp;янв <span>(пт)</span></li>
-        </ul>
-        <div class="pr-price">
-          <div class="pr-plate">
-            <p class="pr-lab">Сейчас</p>
-            <p class="pr-now"><b class="pr-cur">1490&nbsp;₽</b><s class="pr-was" hidden></s></p>
-            <p class="pr-next"><span>С 15 октября</span><b>1590&nbsp;₽</b></p>
-          </div>
-        </div>
-      </article>
-      <article class="pr-card pr-card--prem" data-base="1590">
-        <h3 class="pr-name">Даты «Премиум»</h3>
-        <p class="pr-mon">Декабрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>5&nbsp;дек <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>6&nbsp;дек <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>11&nbsp;дек <span>(пт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>15&nbsp;дек <span>(вт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>16&nbsp;дек <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>17&nbsp;дек <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>21&nbsp;дек <span>(пн)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>22&nbsp;дек <span>(вт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>23&nbsp;дек <span>(ср)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>30&nbsp;дек <span>(ср)</span></li>
-        </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>9&nbsp;янв <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>10&nbsp;янв <span>(вс)</span></li>
-        </ul>
-        <div class="pr-price">
-          <div class="pr-plate">
-            <p class="pr-lab">Сейчас</p>
-            <p class="pr-now"><b class="pr-cur">1590&nbsp;₽</b><s class="pr-was" hidden></s></p>
-            <p class="pr-next"><span>С 15 октября</span><b>1690&nbsp;₽</b></p>
-          </div>
-        </div>
-      </article>
-      <article class="pr-card pr-card--vip" data-base="1690">
-        <h3 class="pr-name">Даты «VIP»</h3>
-        <p class="pr-mon">Декабрь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>12&nbsp;дек <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>13&nbsp;дек <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>18&nbsp;дек <span>(пт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>19&nbsp;дек <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>20&nbsp;дек <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>24&nbsp;дек <span>(чт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>25&nbsp;дек <span>(пт)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>26&nbsp;дек <span>(сб)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>27&nbsp;дек <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>28&nbsp;дек <span>(пн)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>29&nbsp;дек <span>(вт)</span></li>
-        </ul>
-        <p class="pr-mon">Январь:</p>
-        <ul class="pr-days">
-          <li class="pr-d"><i aria-hidden="true"></i>3&nbsp;янв <span>(вс)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>4&nbsp;янв <span>(пн)</span></li>
-          <li class="pr-d"><i aria-hidden="true"></i>5&nbsp;янв <span>(вт)</span></li>
-        </ul>
-        <div class="pr-price">
-          <div class="pr-plate">
-            <p class="pr-lab">Сейчас</p>
-            <p class="pr-now"><b class="pr-cur">1690&nbsp;₽</b><s class="pr-was" hidden></s></p>
-            <p class="pr-next"><span>С 15 октября</span><b>1790&nbsp;₽</b></p>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="pr-notes">
-      <p class="pr-grow">Цены растут на <b>100&nbsp;₽</b>&nbsp;- 15&nbsp;октября, 1&nbsp;ноября и 1&nbsp;декабря!
-        Чем раньше забронируете, тем дешевле&nbsp;- дата за вами закрепляется по той цене, которая была в день брони.</p>
-
-      <div class="pr-two">
-        <div class="pr-box">
-          <h3 class="pr-box-t">Если детей меньше 20</h3>
-          <p>Вы можете прийти в <b>сборной группе</b>: мы соберём её из нескольких семей на ту же дату.
-            Детский билет в сборной группе&nbsp;- <b>2&nbsp;500&nbsp;₽</b>, взрослый&nbsp;- <b>1&nbsp;000&nbsp;₽</b>, категория даты на цену не влияет.</p>
-        </div>
-        <div class="pr-box">
-          <h3 class="pr-box-t">Взрослые участвуют по желанию</h3>
-          <p>Взрослые могут пойти вместе с детьми&nbsp;- сопровождать, помогать, снимать и фотографировать.
-            Взрослый билет в организованной группе&nbsp;- <b class="pr-adult" data-base="700">от 700&nbsp;₽</b>, в сборной&nbsp;- <b>1&nbsp;000&nbsp;₽</b>.
-            В октябре он не дорожает, а с 1 ноября и с 1 декабря прибавляет по 100&nbsp;₽.</p>
-        </div>
-      </div>
-
-      <p class="pr-fine">31 декабря, 1 и 2 января мы не работаем. В других городах календарь дат тот же, а цены свои&nbsp;- они на страницах этих городов.</p>
-    </div>
-
-    <div class="pr-send">
-      <button class="zs-btn" type="button" data-zs="экран цен - предложение в МАХ"
-              data-zs-title="Пришлём предложение в МАХ"
-              data-zs-sub="Оставьте заявку - мы перезвоним в течение 30 минут, подберём дату и назовём точную цену для вашей группы.">
-        <span class="zs-t">Получить предложение в <span class="mx">МАХ</span></span></button>
-    </div>
-  </div>
-</section>
-
-
-<!-- ==================== ЭКРАН 16: УСЛОВИЯ И БОНУСЫ ДЛЯ ГРУПП ====================
-     Копия блока «Условия и бонусы для групп» с боевого ministrynn.ru, набранная
-     нашим стилем. Устройство и замеры → блок «ЭКРАН 16» в стилях выше.
-
-     ТЕКСТ - НЕ ВЫДУМАННЫЙ. Пять пунктов взяты с боевого сайта и сверены с
-     business/core/customer-journey.md (раздел 9 «Бонусы для организованных
-     групп от 20 детей») и business/core/sales-objections.md. МЕНЯЕШЬ УСЛОВИЯ -
-     правь сначала там, а сюда переноси: сайт тут не источник, а витрина.
-
-     У КАРТИНКИ МЕТКА ВЕРСИИ `?v=2`. Имя файла останется прежним, а кадр
-     Серёга ещё может поменять - без метки браузер покажет старый из кеша.
-     Меняешь фотографию - поднимай число сразу у обоих файлов.
-
-     ПОДАРОК НАРИСОВАН ОДИН РАЗ и подставлен пять раз через <use>: пять копий
-     одного и того же <svg> в разметке - это пять шансов, что при правке они
-     разъедутся. -->
-<section class="cr gb" id="bonuses" aria-labelledby="gbT">
+<details class="family-class" id="class-visit"><summary>Условия для школ и организованных групп</summary><div class="family-links"><button class="zs-btn zs-btn--ghost" type="button" data-zs="Прийти классом" data-zs-title="Заявка на посещение классом" data-zs-sub="Оставьте телефон. Менеджер подберёт дату для вашей группы и рассчитает стоимость."><span class="zs-t">Оставить заявку на класс</span></button></div><section class="cr gb" id="bonuses" aria-labelledby="gbT">
   <div class="gb-glow" aria-hidden="true"><i></i></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -12097,29 +11695,6 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
     </div>
   </div>
 </section>
-
-
-<!-- ==================== ЭКРАН 21: КВИЗ «расчёт стоимости для класса» ====================
-     СТОИТ СРАЗУ ЗА ЭКРАНОМ УСЛОВИЙ ДЛЯ ГРУПП - перенесён туда 11.09.2026
-     по просьбе Серёги (до этого был самым нижним). Копия шестого
-     экрана боевого ministrynn.ru: те же четыре шага, те же варианты ответов
-     и те же надписи на кнопках («Начать!», «Ответить», «Рассчитать стоимость
-     и получить подарок»). Дизайн свой - в стиле основной формы заявки:
-     то же ночное небо и то же окно, что у экранов 5 и 11.
-
-     ВСЕ ШАГИ ЛЕЖАТ В РАЗМЕТКЕ СРАЗУ, скрипт только переставляет `hidden`:
-     без JS человек и поисковик видят весь текст квиза, а не пустую коробку.
-
-     КНОПКАМ КВИЗА НЕЛЬЗЯ ДАВАТЬ `data-zs`: этот атрибут открывает общее окно
-     заявки поверх страницы, и вместо следующего шага человек получил бы
-     вторую форму. Заявку отсюда отправляет своя форма через window.zsBind.
-
-     Устройство и почему шов держит блик → блок «ЭКРАН 21» в стилях выше
-     и sayt-nn/ustroystvo.md. -->
-<div class="kv-hold">
-<!-- Блик на шве с белым экраном бонусов. Стоит СНАРУЖИ секции: у неё
-     `overflow:hidden`, и изнутри верхнюю половину блика срезало бы. -->
-<div class="kv-blik" aria-hidden="true"></div>
 <section class="cr kv" id="calc" aria-labelledby="kvT">
   <canvas class="kv-sky" id="kvSky" aria-hidden="true"></canvas>
   <div class="kv-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -12341,834 +11916,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
    </div>
   </div>
 </section>
-</div>
-
-
-<!-- ==================== ЭКРАН 17: О НАШЕМ ДЕДЕ МОРОЗЕ ====================
-     Последний экран страницы. Десять фотографий Деда Мороза одной бегущей
-     лентой во всю ширину окна, на ночном небе. Устройство, скорость и почему
-     поле тёмное → блок «ЭКРАН 17» в стилях выше и sayt-nn/ustroystvo.md.
-
-     ПОРЯДОК КАДРОВ - НЕ ПО НОМЕРАМ ФАЙЛОВ, А ПО СМЫСЛУ: похожие сюжеты
-     (два «за столом», два на красном занавесе, четыре «с детьми») разведены
-     минимум через один - то же правило, что у ленты второго экрана.
-     Переставить кадр = переставить <figure>; имена файлов трогать не нужно.
-
-     `dm-start` НА ШЕСТОМ КАДРЕ - тот, что стоит ровно посередине окна, когда
-     экран открывается (просьба Серёги 10.09.2026). Скрипт считает по нему
-     начальный сдвиг ленты. Переносишь метку на другой кадр - середина
-     переедет за ней, больше править нечего.
-
-     `?v=2` У ШЕСТОГО КАДРА - метка версии. 12.09.2026 у него срезали белую
-     кромку окна по верху и положили файл под тем же именем; без метки браузер
-     Серёги продолжал показывать старый кадр с полосой из кеша
-     → lessons/zamena-kartinki-pod-tem-zhe-imenem.md
-     Заменишь этот файл снова - подними число.
-
-     Картинки и эта разметка сделаны `sayt-nn/instrumenty/ded_moroz.py`.
-     Меняешь набор снимков - гоняй его, а не правь ширины руками: без верной
-     ширины лента прыгает, пока кадры грузятся. -->
-<div class="dm-hold">
-<div class="dm-blik" aria-hidden="true"></div>
-<section class="cr dm" id="ded" aria-labelledby="dmT">
-  <div class="dm-glow" aria-hidden="true"><i></i><i></i></div>
-  <div class="dm-grain" aria-hidden="true"></div>
-
-  <div class="cr-cont">
-    <h2 class="dm-t" id="dmT">О нашем Деде Морозе дети говорят<br>
-      <span class="dm-q">«А этот, видимо, настоящий»!</span></h2>
-    <p class="dm-lead">Потрясающие актёры (мужчины 50-60 лет) без грима, высокие,
-      статные, харизматичные! А какая борода! Из настоящего волоса буйвола!</p>
-  </div>
-
-  <!-- Лента стоит снаружи `.cr-cont`: она идёт во всю ширину окна. -->
-  <div class="dm-wrap" id="dmWrap">
-    <div class="dm-band" id="dmBand">
-      <figure class="dm-card"><img src="ded/f01.webp" width="936" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз за столом разбирает письма детей: настольная лампа, ёлка, старая книга"></figure>
-      <figure class="dm-card"><img src="ded/f02.webp" width="830" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз с посохом наклонился к мальчику и девочке, снимок снизу"></figure>
-      <figure class="dm-card"><img src="ded/f03.webp" width="906" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз в синих рукавицах на фоне красного занавеса, борода до пояса"></figure>
-      <figure class="dm-card"><img src="ded/f04.webp" width="966" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз со светящимся посохом рядом с мальчиком у окна с морозным узором"></figure>
-      <figure class="dm-card"><img src="ded/f05.webp" width="938" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз в синей шубе у наряженной ёлки и камина в бревенчатой избе"></figure>
-      <figure class="dm-card dm-start"><img src="ded/f06.webp?v=2" width="999" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз развёл руки навстречу детям: настоящий дедушка без грима, борода из волоса буйвола"></figure>
-      <figure class="dm-card"><img src="ded/f07.webp" width="859" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз в кабинете со свечами и старыми книгами"></figure>
-      <figure class="dm-card"><img src="ded/f08.webp" width="952" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Девочка обнимает Деда Мороза у ёлки, в руке карамельный леденец"></figure>
-      <figure class="dm-card"><img src="ded/f09.webp" width="998" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дед Мороз с посохом в дверях бревенчатого дома"></figure>
-      <figure class="dm-card"><img src="ded/f10.webp" width="857" height="860"
-           loading="lazy" decoding="async" draggable="false"
-           alt="Дети окружили Деда Мороза под вывеской «Министерство Новогодних Дел»"></figure>
-    </div>
-  </div>
-</section>
-</div>
-
-<!-- ==================== ЭКРАН 18: ГАЗЕТКА НА ПАМЯТЬ ====================
-     Синее поле с переливом, коллаж из трёх газеток и золотая пунктирная
-     рамка за ним. Сделан 10.09.2026 по макету Серёги
-     (`~/Desktop/новый сайт/экран газетка.png`). Устройство, доли рамки
-     и почему коллаж одной картинкой → блок «ЭКРАН 18» в стилях выше
-     и sayt-nn/ustroystvo.md.
-
-     РАМКА ЛЕЖИТ ПОД КАРТИНКОЙ: коллаж накрывает её газетками, а сквозь
-     прозрачные места пунктир видно. Менять её размер - процентами
-     в `.gz-ramka`, а не числами внутри `viewBox`: viewBox держит толщину
-     штриха и скругление углов. -->
-<div class="gz-hold">
-<div class="gz-blik" aria-hidden="true"></div>
-<section class="cr gz" id="press" aria-labelledby="gzT">
-  <div class="gz-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="gz-grain" aria-hidden="true"></div>
-
-  <div class="cr-cont">
-    <h2 class="gz-t" id="gzT"><span class="gz-y">Каждая группа получит</span> газетку<br class="gz-br">
-      со своим фото и статьей на память!</h2>
-    <p class="gz-lead">В этом году новый космический шаблон!</p>
-
-    <div class="gz-art">
-      <svg class="gz-ramka" viewBox="0 0 1884 1000" preserveAspectRatio="none"
-           aria-hidden="true" focusable="false">
-        <rect x="3" y="3" width="1878" height="994" rx="60" ry="60" fill="none"
-              stroke="#FFE09C" stroke-width="5" stroke-dasharray="5 16"></rect>
-      </svg>
-      <img src="v2-gaz.webp" srcset="v2-gaz-1100.webp 1100w, v2-gaz.webp 2000w"
-           sizes="(max-width:767px) 100vw, min(71vw, 1094px)"
-           width="2000" height="1019" loading="lazy" decoding="async"
-           alt="Три новогодние газетки «Новогодняя пресса» с общими фотографиями групп и статьёй про поход в Министерство Новогодних Дел, рядом старинный фотоаппарат, еловые ветки, шишки и леденец">
-    </div>
-
-    <!-- Обычная золотая кнопка (вид 1 стандарта) - выбор Серёги 10.09.2026.
-         Надпись и повадки те же, что у кнопок «Получить предложение в МАХ»
-         на экранах цен и карамельного мастер-класса: ссылки на МАХ у нас пока нет,
-         поэтому кнопка открывает общее окно заявки с меткой места.
-         Появится ссылка - меняется только обработчик. -->
-    <div class="gz-cta">
-      <button class="zs-btn" type="button"
-              data-zs="экран газетки - предложение в МАХ"
-              data-zs-title="Пришлём предложение в МАХ"
-              data-zs-sub="Оставьте заявку - мы перезвоним в течение 30 минут, подберём дату и назовём точную цену для вашей группы.">
-        <span class="zs-t">Получить предложение в <span class="mx">МАХ</span></span></button>
-    </div>
-  </div>
-</section>
-</div>
-
-<!-- ==================== ЭКРАН 19: РАЗВЛЕКАЕМ И УГОЩАЕМ РОДИТЕЛЕЙ ====================
-     Предпоследний экран: под ним стоит фильм о проекте (ЭКРАН 20).
-     Белое снежное поле, карусель из пяти снимков
-     и кнопка заявки. Копия последнего «взрослого» блока боевого ministrynn.ru:
-     текст и картинки оттуда. Устройство → блок «ЭКРАН 19» в стилях выше
-     и sayt-nn/ustroystvo.md.
-
-     ПЕРВЫЙ СНИМОК - КОЛЛАЖ ИЗ ТРЁХ ЖИВЫХ КАДРОВ (чокаются, хоровод, поднос
-     с игристым), остальные четыре - отзывы мам поверх фотографии. Порядок
-     такой намеренно: сначала само угощение, потом слова тех, кого угощали.
-     Меняешь порядок - правь список KARTOCHKI в `sayt-nn/instrumenty/roditeli.py`
-     и гоняй его, а не переставляй файлы руками: ширина и высота в атрибутах
-     должны совпадать с картинкой, иначе лента прыгнет, пока снимки грузятся.
-
-     ПЕРВЫЕ ТРИ БЕЗ `loading="lazy"` - они видны сразу на компьютере. Дальше
-     соседей греет скрипт: внутри ленты с `overflow:hidden` ленивая загрузка
-     срабатывает уже после переезда. -->
-<section class="cr rd" id="parents" aria-labelledby="rdT">
-  <div class="cr-snow" aria-hidden="true"></div>
-  <div class="rd-glow" aria-hidden="true"><i></i><i></i></div>
-
-  <div class="cr-cont">
-    <div class="cr-n">
-      <h2 class="cr-t cr-h2" id="rdT"><span class="cr-red"><strong>РАЗВЛЕКАЕМ И УГОЩАЕМ </strong></span><span class="cr-blue"><strong>РОДИТЕЛЕЙ!</strong></span></h2>
-    </div>
-
-    <div class="cr-n"><p class="cr-t cr-lead rd-lead">Праздничное игристое, вкусный чай, хороводы,
-      стишки на стульчике, игры, обнимашки и фото с Дедом Морозом&nbsp;- обязательно для каждой группы!</p></div>
-
-    <div class="rd-view" id="rdView" role="group" aria-roledescription="карусель"
-         aria-label="Фотографии родителей на программе и их отзывы">
-      <div class="rd-strip" id="rdStrip">
-        <figure class="rd-card"><img src="rod/r1.webp" width="900" height="1524"
-             decoding="async" draggable="false"
-             alt="Три кадра стопкой: мамы в колпаках чокаются стаканчиками, хоровод у стены с надписью «Карамельная фабрика Деда Мороза», поднос с игристым и чаем"></figure>
-        <figure class="rd-card"><img src="rod/r2.webp" width="638" height="971"
-             decoding="async" draggable="false"
-             alt="Мама держит Деда Мороза за руки, поверх снимка отзыв: «И дети, и взрослые получили массу положительных эмоций»"></figure>
-        <figure class="rd-card"><img src="rod/r3.webp" width="610" height="908"
-             decoding="async" draggable="false"
-             alt="Мама с Дедом Морозом у наряженной ёлки, поверх снимка отзыв: «Не знаю как детям - а мамам очень понравилось»"></figure>
-        <figure class="rd-card"><img src="rod/r4.webp" width="614" height="929" loading="lazy"
-             decoding="async" draggable="false"
-             alt="Мама в розовом пиджаке под руку с Дедом Морозом, поверх снимка отзыв: «Это было просто шикарно, мамочкам больше понравилось»"></figure>
-        <figure class="rd-card"><img src="rod/r5.webp" width="900" height="1406" loading="lazy"
-             decoding="async" draggable="false"
-             alt="Мама отдыхает в кресле у ёлки, под снимком её рассказ о том, как сопровождающие мамы водили хоровод с Дедом Морозом и пели"></figure>
-      </div>
-      <button class="rd-nav rd-prev" id="rdPrev" type="button" aria-label="Предыдущие снимки">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-      </button>
-      <button class="rd-nav rd-next" id="rdNext" type="button" aria-label="Следующие снимки">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-
-    <div class="rd-dots" id="rdDots" aria-label="Страницы карусели"></div>
-
-    <div class="rd-send">
-      <button class="zs-btn" type="button" data-zs="экран про родителей - оставить заявку"
-              data-zs-sub="Перезвоним в течение 30 минут, подберём дату и расскажем, как проходит программа у детей и у взрослых.">
-        <span class="zs-t">Оставить заявку</span></button>
-    </div>
-  </div>
-</section>
-
-
-<!-- ==================== ЭКРАН 19Б: СТЕНА ОТЗЫВОВ ====================
-     Бегущая лента скриншотов отзывов на ночном небе и кнопка на страницу,
-     где лежат все. Стоит между экраном про родителей и фильмом - так же,
-     как на боевом ministrynn.ru. Устройство, скорость и почему поле тёмное
-     → блок «ЭКРАН 19Б» в стилях выше и sayt-nn/ustroystvo.md.
-
-     КАЖДЫЙ КАДР - ССЫЛКА НА otzyvy.html#oN: там этот отзыв сразу открывается
-     крупно. Мелким скрин не читается ни при какой высоте кадра, поэтому
-     «прочитать» на главной - это всегда перейти. Номер в адресе - номер
-     карточки на странице отзывов, поэтому порядок кадров тут и порядок
-     кладки там обязаны совпадать: и то и другое печатает otzyvy.py.
-
-     В ЛЕНТЕ ШЕСТНАДЦАТЬ КАДРОВ ИЗ ДВАДЦАТИ ВОСЬМИ (LENTA в otzyvy.py). Число
-     менялось вслед за размером кадра: восемь при крупном кадре, все тринадцать
-     при мелком (петля из восьми укладывалась в 1968 px и повторялась почти
-     сразу), шестнадцать - когда пришёл набор Серёги с Яндекс Карт. Остальные
-     двенадцать ждут на своей странице, за кнопкой.
-
-     КАДР ПОКАЗЫВАЕТ МЕЛКУЮ ВЕРСИЮ СКРИНА (`otz/s/`, 560 px). Крупная (900 px)
-     нужна только окну просмотра на странице отзывов, и тянуть её в ленту
-     значило бы возить по главной лишние три мегабайта. -->
-<div class="oz-hold">
-<div class="oz-blik" aria-hidden="true"></div>
-<section class="cr oz" id="otzyvy" aria-labelledby="ozT">
-  <div class="oz-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="oz-grain" aria-hidden="true"></div>
-
-  <div class="cr-cont">
-    <!-- Пять звёзд: по ним сразу видно, что экран про отзывы. Для читалки
-         это одна картинка с подписью, а не пять безымянных значков. -->
-    <p class="oz-stars" role="img" aria-label="Пять звёзд из пяти">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
-    </p>
-    <h2 class="oz-t" id="ozT">Более 1000 реальных текстовых отзывов<br>
-      <span class="oz-q">только с прошлого сезона!</span></h2>
-    <p class="oz-lead">Вот несколько случайных из них. Это скриншоты с Яндекс Карт
-      как есть — с именами, датами и оценками. Нажмите на любой, чтобы открыть
-      все отзывы.</p>
-  </div>
-
-  <!-- Лента стоит снаружи `.cr-cont`: она идёт во всю ширину окна. -->
-  <div class="oz-wrap" id="ozWrap">
-    <div class="oz-band" id="ozBand">
-      <a class="oz-card" href="otzyvy.html#o1" draggable="false">
-        <img src="otz/s/ya01.webp" width="560" height="645"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 1)"></a>
-      <a class="oz-card" href="otzyvy.html#o2" draggable="false">
-        <img src="otz/s/ya02.webp" width="560" height="353"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 2)"></a>
-      <a class="oz-card" href="otzyvy.html#o3" draggable="false">
-        <img src="otz/s/ya03.webp" width="560" height="610"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 3)"></a>
-      <a class="oz-card" href="otzyvy.html#o4" draggable="false">
-        <img src="otz/s/ya04.webp" width="560" height="363"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 4)"></a>
-      <a class="oz-card" href="otzyvy.html#o5" draggable="false">
-        <img src="otz/s/ya05.webp" width="560" height="610"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 5)"></a>
-      <a class="oz-card" href="otzyvy.html#o6" draggable="false">
-        <img src="otz/s/ya06.webp" width="560" height="368"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 6)"></a>
-      <a class="oz-card" href="otzyvy.html#o7" draggable="false">
-        <img src="otz/s/ya07.webp" width="560" height="609"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 7)"></a>
-      <a class="oz-card" href="otzyvy.html#o8" draggable="false">
-        <img src="otz/s/ya08.webp" width="560" height="377"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 8)"></a>
-      <a class="oz-card" href="otzyvy.html#o9" draggable="false">
-        <img src="otz/s/ya09.webp" width="560" height="603"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 9)"></a>
-      <a class="oz-card" href="otzyvy.html#o10" draggable="false">
-        <img src="otz/s/ya10.webp" width="560" height="381"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 10)"></a>
-      <a class="oz-card" href="otzyvy.html#o11" draggable="false">
-        <img src="otz/s/ya11.webp" width="560" height="600"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 11)"></a>
-      <a class="oz-card" href="otzyvy.html#o12" draggable="false">
-        <img src="otz/s/ya12.webp" width="560" height="392"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 12)"></a>
-      <a class="oz-card" href="otzyvy.html#o13" draggable="false">
-        <img src="otz/s/ya13.webp" width="560" height="598"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 13)"></a>
-      <a class="oz-card" href="otzyvy.html#o14" draggable="false">
-        <img src="otz/s/ya14.webp" width="560" height="392"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 14)"></a>
-      <a class="oz-card" href="otzyvy.html#o15" draggable="false">
-        <img src="otz/s/ya15.webp" width="560" height="595"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 15)"></a>
-      <a class="oz-card" href="otzyvy.html#o16" draggable="false">
-        <img src="otz/s/ya16.webp" width="560" height="395"
-             loading="lazy" decoding="async" draggable="false"
-             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 16)"></a>
-    </div>
-  </div>
-
-  <div class="cr-cont">
-    <div class="oz-send">
-      <a class="zs-btn" href="otzyvy.html"><span class="zs-t">Читать все отзывы</span></a>
-    </div>
-  </div>
-</section>
-</div>
-
-<!-- ==================== ЭКРАН 20: ФИЛЬМ О ПРОЕКТЕ ====================
-     Один ролик на двадцать минут. Просьба
-     Серёги 10.09.2026. За день экран переехал дважды: собран между короткими
-     роликами и ценами (как на боевом ministrynn.ru), потом за экран условий
-     и бонусов, потом сюда. Устройство, почему поле тёмное и почему классы
-     окна взяты у экрана роликов → блок «ЭКРАН 20: ФИЛЬМ О ПРОЕКТЕ» в стилях
-     и sayt-nn/ustroystvo.md.
-
-     СТИЛИ ЛЕЖАТ НЕ РЯДОМ, а выше по файлу, между блоками экранов 14 и 15:
-     у фильма свой отдельный <style>, а экраны 16-19 держат один общий
-     на четверых, и вклиниться в него отдельным блоком нельзя.
-
-     Меняешь ролик — меняешь `data-rt`, `data-ti`, время в `.vd-time` и обложку.
-     Плеер поднимает общий скрипт «ЭКРАН 14: ЗАПУСК РОЛИКОВ» в конце страницы. -->
-<div class="fl-hold">
-<!-- Блик на шве с белым снежным полем экрана про родителей. Стоит СНАРУЖИ
-     секции: у неё `overflow:hidden`, и изнутри верхнюю половину блика
-     срезало бы. -->
-<div class="fl-blik" aria-hidden="true"></div>
-<section class="fl" id="film" aria-labelledby="flT">
-  <div class="fl-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="fl-grain" aria-hidden="true"></div>
-
-  <div class="cr-cont">
-    <h2 class="fl-t" id="flT">Хотите полностью погрузиться в наш мир?<br class="fl-br"> Посмотрите <b><span class="fl-nw">20-минутный</span> фильм</b>&nbsp;о&nbsp;нас!</h2>
-    <p class="fl-lead">У вас сложится полная картина о том, в какую сказку попадут ваши детки.</p>
-
-    <div class="fl-frame">
-      <div class="vd-box">
-        <button class="vd-open" type="button"
-                data-rt="838ecf64473337f103fc545669103258"
-                data-ti="Документальный фильм о Министерстве Новогодних Дел"
-                aria-label="Смотреть документальный фильм о Министерстве Новогодних Дел, 20 минут 19 секунд">
-          <img src="video/film-big.webp?v=1"
-               srcset="video/film-big-900.webp?v=1 900w, video/film-big.webp?v=1 1600w"
-               sizes="(max-width:1200px) 92vw, 1040px"
-               width="1600" height="901"
-               alt="Ведущий с фонарём во дворе площадки, надпись «Фильм о Министерстве Новогодних Дел, новогодняя документалка»"
-               loading="lazy" decoding="async">
-          <span class="vd-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="vd-time" aria-hidden="true">20:19</span>
-        </button>
-      </div>
-      <p class="vd-vpn">Выключите VPN и обновите страницу, если видео не отобразилось!</p>
-    </div>
-
-    <!-- Кнопка прозрачная (вид 2) — выбор Серёги 10.09.2026. Надпись взята
-         с той же кнопки старого сайта. -->
-    <div class="fl-cta">
-      <button class="zs-btn zs-btn--ghost" type="button"
-              data-zs="экран с фильмом">
-        <span class="zs-t">Вау, хочу к вам!</span></button>
-    </div>
-  </div>
-</section>
-</div>
-
-
-<!-- ==================== ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ ====================
-     Просьба Серёги 11.09.2026 («создай ниже всех экран с ответами
-     на вопросы»). Наш ответ странице ministrynn.ru/info. Ниже с 12.09.2026
-     стоит ещё один экран - официальная информация.
-     Устройство, почему поле белое и почему ответы в разметке раскрыты →
-     блок «ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ» в стилях и sayt-nn/ustroystvo.md.
-
-     ВСЕ ВОСЕМНАДЦАТЬ ОТВЕТОВ СНЯТЫ С БОЕВОГО ministrynn.ru/info и отфильтрованы
-     по городу: страница крымская, поэтому максимум детей, адрес и телефоны
-     трансфера тут только крымские. Цифры бонусов сверены с экраном 16 и с
-     business/core/customer-journey.md (раздел 9). Правишь условия - правь
-     сначала в business/.
-
-     СЧЁТЧИКИ В ЧИПАХ написаны и в разметке, и пересчитываются скриптом.
-     В разметке они не для красоты: выключен JS - числа всё равно верные.
-
-     Скрипт экрана - в конце страницы, блок «ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ». -->
-<section class="cr qa" id="faq" aria-labelledby="qaT">
-  <!-- Сугроб на стыке с тёмным полем фильма (до 11.09.2026 тут стоял квиз).
-       Тот же класс, что на стыках первого, одиннадцатого, пятнадцатого
-       и девятнадцатого экранов. -->
-  <div class="cr-snow" aria-hidden="true"></div>
-  <div class="qa-glow" aria-hidden="true"><i></i><i></i></div>
-
-  <!-- Значки тем нарисованы один раз и подставляются через <use>: четыре
-       копии одного <svg> в разметке - четыре шанса, что при правке разъедутся.
-       Тот же приём, что с подарком на экране бонусов. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="qaIcTicket" viewBox="0 0 24 24">
-      <path d="M3.6 9.1V7.4A1.8 1.8 0 0 1 5.4 5.6h13.2a1.8 1.8 0 0 1 1.8 1.8v1.7a2.9 2.9 0 0 0 0 5.8v1.7a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8v-1.7a2.9 2.9 0 0 0 0-5.8Z"/>
-      <path d="M14.2 5.6v2.1M14.2 11v2M14.2 16.3v2.1"/>
-    </symbol>
-    <symbol id="qaIcAdults" viewBox="0 0 24 24">
-      <circle cx="9.2" cy="8" r="3.1"/>
-      <path d="M3.4 19.4a5.8 5.8 0 0 1 11.6 0"/>
-      <path d="M16.1 5.2a3.1 3.1 0 0 1 0 5.9M17.6 14.3a5.8 5.8 0 0 1 3 5.1"/>
-    </symbol>
-    <symbol id="qaIcRub" viewBox="0 0 24 24">
-      <path d="M8.6 20V4.6h4.6a4.4 4.4 0 0 1 0 8.8H8.6"/>
-      <path d="M6.4 16.6h7.4"/>
-    </symbol>
-    <symbol id="qaIcHome" viewBox="0 0 24 24">
-      <path d="M3.8 10.4 12 4l8.2 6.4"/>
-      <path d="M5.7 12v6.6a1.6 1.6 0 0 0 1.6 1.6h9.4a1.6 1.6 0 0 0 1.6-1.6V12"/>
-      <path d="M10 20.2v-4.6h4v4.6"/>
-    </symbol>
-  </svg>
-
-  <div class="cr-cont">
-    <p class="qa-eyebrow">Вопросы и ответы · Крым</p>
-    <h2 class="qa-t" id="qaT"><span class="qa-red">Здесь ответ</span>
-      <!-- Перенос только на телефоне: на компьютере строка идёт целиком
-           (просьба Серёги 12.09.2026). Пробел перед <br> оставлен нарочно -
-           когда перенос спрятан, он и склеивает половины заголовка. -->
-      <br class="qa-br"><span class="qa-blue">на любой вопрос</span></h2>
-    <p class="qa-lead">Быстрее найти ответ здесь, чем писать менеджеру. Собрали всё,
-      о чём спрашивают чаще всего&nbsp;- про группу, деньги, дорогу и сам праздник.</p>
-
-    <!-- ПОИСК И ЧИПЫ СПРЯТАНЫ В РАЗМЕТКЕ, показывает их скрипт. Вся их работа
-         на нём и держится: без JS поле в полную ширину и пять кнопок тем молча
-         ничего не делали бы - человек печатает слово, список не меняется,
-         жмёт тему, ничего не происходит. Это хуже, чем если бы их не было:
-         выглядит как сломанный сайт. А читать экран без JS можно и так - все
-         восемнадцать ответов лежат раскрытыми. -->
-    <div class="qa-tools" id="qaTools" hidden>
-
-    <!-- Поиск ищет и по вопросам, и по тексту ответов: человек чаще помнит
-         слово из ответа («промокод», «Ольгино»), чем формулировку вопроса. -->
-    <!-- Это <div>, а не <label>, хотя внутри поле: в метку нельзя класть
-         интерактивные элементы, а внутри лежит кнопка очистки. С <label>
-         щелчок по крестику считался бы ещё и щелчком по полю. Подписи
-         у поля всё равно нет - её заменяет aria-label. -->
-    <div class="qa-find">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.5 15.5 20 20"/>
-      </svg>
-      <input type="search" id="qaFind" placeholder="Поиск по вопросам" autocomplete="off"
-             aria-label="Поиск по вопросам и ответам">
-      <button class="qa-clear" id="qaClear" type="button" aria-label="Очистить поиск" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-
-    <div class="qa-chips" id="qaChips" role="group" aria-label="Темы вопросов">
-      <button class="qa-chip" type="button" data-tema="all" aria-pressed="true">Все вопросы <i>18</i></button>
-      <button class="qa-chip" type="button" data-tema="bilety" aria-pressed="false">Группа и билеты <i>5</i></button>
-      <button class="qa-chip" type="button" data-tema="vzroslye" aria-pressed="false">Взрослые в группе <i>4</i></button>
-      <button class="qa-chip" type="button" data-tema="oplata" aria-pressed="false">Оплата и скидки <i>5</i></button>
-      <button class="qa-chip" type="button" data-tema="doroga" aria-pressed="false">Дорога и мероприятие <i>4</i></button>
-    </div>
-
-    </div><!-- /.qa-tools -->
-
-    <!-- Область для читалки: скрипт пишет сюда «Нашлось 3 ответа» после
-         каждого нажатия на чип и каждой буквы в поиске. Зрячий видит это сам -
-         список укорачивается на глазах, - а голосу без такой области поиск
-         и чипы не сообщают ничего. role="status" уже подразумевает
-         aria-live="polite", но пишем оба: старые читалки понимают только его. -->
-    <p class="qa-sr" id="qaStatus" role="status" aria-live="polite"></p>
-
-    <div class="qa-list" id="qaList">
-
-      <!-- ---------- тема 1: группа и билеты ---------- -->
-      <section class="qa-group" data-tema="bilety" aria-labelledby="qaG1">
-        <h3 class="qa-gt" id="qaG1">
-          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcTicket"/></svg></span>
-          Группа и билеты
-        </h3>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA1">
-            <span class="qa-qt">Сколько детей должно быть в группе?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA1"><div><div class="qa-a">
-            <p>Организованной группой считается группа <b>от 20 детей</b>&nbsp;- на неё
-              действуют цены из таблицы выше и все бонусы. Взрослые в это число не входят.</p>
-            <!-- ПРИЧИНУ НЕ ДОПИСЫВАТЬ. Сначала тут стояло «больше в избе становится
-                 тесно, и программа теряет в качестве» - выдумка этого экрана: такого
-                 нет ни в business/, ни на боевом ministrynn.ru/info. Это публичное
-                 заявление, что качество нашей программы зависит от числа детей,
-                 и бизнес его не согласовывал. Захочется объяснить «почему» -
-                 сначала завести формулировку в business/cities/crimea/venue.md. -->
-            <p>Максимум в Крыму&nbsp;- <b>до 45 детей</b> в группе.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA2">
-            <span class="qa-qt">А если не наберётся 20 детей?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA2"><div><div class="qa-a">
-            <p>Есть два пути, и оба рабочие:</p>
-            <ul>
-              <li>Если детей <b>16-19</b>, вы можете приехать к нам <b>в январе по той же цене</b>&nbsp;-
-                мы добавим в вашу группу около 10 ребят из другой не собравшейся группы.</li>
-              <li>Или <b>выкупить 20 детских билетов</b>, даже если детей меньше, и пойти
-                своей маленькой группой на выбранную дату.</li>
-            </ul>
-            <p>Предоплата <b>5000&nbsp;₽ возвратная</b> в течение 5 дней с момента внесения.
-              Поэтому за эти пять дней лучше окончательно понять, наберётся ли 20 детей.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA4">
-            <span class="qa-qt">Можно докупить детские билеты позже?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA4"><div><div class="qa-a">
-            <p>Да, но не позднее чем <b>за 3 дня до мероприятия</b>&nbsp;- тогда цена сохраняется.</p>
-            <p>На месте, в день праздника, детские билеты докупить нельзя: заготовки
-              для мастер-класса и угощение готовятся заранее, по числу детей в группе.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA5">
-            <span class="qa-qt">А взрослые билеты можно докупить прямо на мероприятии?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA5"><div><div class="qa-a">
-            <p>В крайнем случае&nbsp;- да, такое бывало. Но при двух условиях: взрослых должно
-              быть не больше допустимого для вашей группы (сколько именно&nbsp;- в вопросе
-              «Сколько родителей можно взять с собой?»), и цена в день мероприятия будет
-              <b>на 200-300&nbsp;₽ выше</b>.</p>
-            <p>Поэтому лучше определиться заранее и купить дешевле. Взрослые билеты
-              невозвратные, и скидки на них не действуют.</p>
-          </div></div></div>
-        </div>
-      </section>
-
-      <!-- ---------- тема 2: взрослые в группе ---------- -->
-      <section class="qa-group" data-tema="vzroslye" aria-labelledby="qaG2">
-        <h3 class="qa-gt" id="qaG2">
-          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcAdults"/></svg></span>
-          Взрослые в группе
-        </h3>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA6">
-            <span class="qa-qt">Учитель идёт бесплатно? Какие бонусы у группы?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA6"><div><div class="qa-a">
-            <p>Для организованной группы от 20 детей:</p>
-            <ul>
-              <li><b>4 сопровождающих взрослых</b>&nbsp;- бесплатно;</li>
-              <!-- ИТОГОВУЮ ЦИФРУ НЕ ПИСАТЬ. Тут стояло «итого пятеро взрослых
-                   проходят бесплатно» - арифметика по нашим же пунктам, но
-                   такого числа нет ни в business/, ни на боевом сайте, и
-                   менеджер по телефону называет другой состав. Пункты
-                   перечислены ровно как на экране 16 (`.gb-list`); расхождение
-                   с business/ (там 5 сопровождающих) не разведено -
-                   см. business/core/customer-journey.md, раздел 9. -->
-              <li><b>1 взрослый билет в подарок</b> организатору группы;</li>
-              <li><b>1 детский билет в подарок</b> (21-й), обычно его отдают организатору;</li>
-              <li>родителей развлекаем отдельно и угощаем игристым или чаем;</li>
-              <li><b>скидка 5%</b> детям участников СВО, инвалидам и многодетным семьям.</li>
-            </ul>
-            <p>Обычно в число бесплатных взрослых входят классный руководитель
-              и организатор группы.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA7">
-            <span class="qa-qt">Сколько стоит дополнительный взрослый билет?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA7"><div><div class="qa-a">
-            <!-- Цена живёт классом `.pr-adult`: её каждый месяц пересчитывает
-                 скрипт экрана цен. Число в разметке - сентябрьское, оно же
-                 запасное, если JS выключен. -->
-            <p>Взрослый билет в организованной группе&nbsp;- <b class="pr-adult" data-base="700">от 700&nbsp;₽</b>. Цена одна на все даты сезона.</p>
-            <!-- КЛАСС-КРЮЧОК ОБЯЗАТЕЛЕН. Последнее повышение сезона - 1 декабря,
-                 дальше расти нечему, и обещание роста врало бы весь декабрь
-                 и январь - на самом пике трафика. Скрипт экрана цен переписывает
-                 эту фразу так же, как свою собственную под таблицей. Свой класс,
-                 а не `.pr-grow`: у того есть CSS (по центру, 74ch, красный <b>),
-                 внутри карточки ответа он всё изуродует. Без JS в разметке
-                 остаётся сентябрьский вариант - он верен до 1 ноября. -->
-            <p class="pr-grow-adult">Дальше она вырастет <b>на 100&nbsp;₽ с 1 ноября и ещё на 100&nbsp;₽
-              с 1 декабря</b>. Дата закрепляется за вами по той цене, которая
-              была в день брони.</p>
-            <p>В сборной группе цены свои: детский билет&nbsp;- <b>2&nbsp;500&nbsp;₽</b>, взрослый&nbsp;- <b>1&nbsp;000&nbsp;₽</b>.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA8">
-            <span class="qa-qt">Сколько родителей можно взять с собой?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA8"><div><div class="qa-a">
-            <p>Чем больше в группе детей, тем меньше в избе места для взрослых.
-              Считаем всех родителей вместе&nbsp;- и бесплатных, и платных:</p>
-            <ul>
-              <li><b>21 ребёнок</b>&nbsp;- до 12 родителей;</li>
-              <li><b>30 детей</b>&nbsp;- до 10 родителей;</li>
-              <li><b>35 детей и больше</b>&nbsp;- 7-8 родителей.</li>
-            </ul>
-            <p>Плюс-минус два человека обсуждаемо. И если у вас позднее время
-              (например, 20:00), взрослых обычно можно взять больше&nbsp;- скажите менеджеру,
-              посмотрим по вашей дате.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA9">
-            <span class="qa-qt">А что делают родители, пока дети на программе?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA9"><div><div class="qa-a">
-            <p>Взрослые часто в шутку пишут, что им понравилось больше, чем детям :)</p>
-            <p>Родители ждут в новогоднем зале с большим камином и детализированными
-              фотозонами&nbsp;- у нас вообще весь дом одна сплошная фотозона. Мы угощаем вас
-              игристым или чаем, и не один раз. К вам спустится наш Дед Мороз&nbsp;- с такой
-              бородой и костюмом, каких вы не видели ни на одном мероприятии. Будут
-              хороводы, стихи, новогодние песни, смех и шутки.</p>
-            <p>А ещё можно подняться в кабинет Деда Мороза, посмотреть на карамельный
-              мастер-класс и полюбоваться авторской выставкой уникальных леденцов.</p>
-          </div></div></div>
-        </div>
-      </section>
-
-      <!-- ---------- тема 3: оплата и скидки ---------- -->
-      <section class="qa-group" data-tema="oplata" aria-labelledby="qaG3">
-        <h3 class="qa-gt" id="qaG3">
-          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcRub"/></svg></span>
-          Оплата и скидки
-        </h3>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA10">
-            <span class="qa-qt">Оплата переводом или официальный платёж?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA10"><div><div class="qa-a">
-            <p>Только официально, в белую. <b>Никаких переводов по номеру телефона
-              и никакого СБП на физическое лицо.</b></p>
-            <p>Оплата идёт через интернет-эквайринг на расчётный счёт
-              <b>ИП Киричок С.&nbsp;В., ИНН 910314959705</b>. Мы работаем с сервисом СБП
-              для юридических лиц с эквайрингом от Альфа-банка&nbsp;- не путайте с СБП
-              для физлиц, это другое.</p>
-            <p>После оплаты вы получите фискальный чек. Можете не переживать,
-              на мошенников вы не попали :)</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA11">
-            <span class="qa-qt">Есть ли скидки льготникам и какие нужны документы?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA11"><div><div class="qa-a">
-            <p>Да, <b>скидка 5%</b>&nbsp;- многодетным семьям, инвалидам и детям участников СВО.</p>
-            <p>При окончательном расчёте нужно прислать менеджеру фото подтверждающих
-              документов. Какие именно&nbsp;- родители со льготами обычно знают.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA12">
-            <span class="qa-qt">У меня есть промокод. Как его применить?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA12"><div><div class="qa-a">
-            <!-- Правила промокодов обновлены 17.09.2026 (plans/2026-09-13-promokody.md):
-                 код называют до ВНЕСЕНИЯ ПРЕДОПЛАТЫ (формулировка с 18.09.2026), можно в заявке на сайте, только для групп.
-                 Полные правила - promokody.html. -->
-            <p>Назовите промокод менеджеру или укажите его в заявке на сайте&nbsp;-
-              <b>до внесения предоплаты</b>. После предоплаты промокод не действует. Скидка 5% на детские
-              билеты учитывается при окончательном расчёте.</p>
-            <p>Применить можно промокод, которым с вами <b>поделились</b>. Промокоды
-              действуют только для групп, прошлогодние промокоды не действуют.</p>
-            <p><b>Обмениваться промокодами нельзя.</b> Если два организатора применили
-              промокоды друг друга, засчитывается только тот, который применили раньше&nbsp;-
-              по нему и скидка группе, и выплата 1000&nbsp;₽ владельцу. Второй промокод
-              не принимается.</p>
-            <!-- ОГОВОРКА ОБЯЗАТЕЛЬНА. Рядом лежат три ответа подряд, и в каждом
-                 по 5%: льгота, чужой промокод, свой промокод на вторую группу.
-                 Без этой строки многодетная семья с чужим промокодом складывает
-                 их в 10% и узнаёт правду на окончательном расчёте, когда деньги
-                 с родителей уже собраны. В голосовом канале оговорка есть
-                 (business/robot/intents/logistika-skidki.md, интент LOG-09),
-                 на сайте её не было. Источник правила -
-                 business/core/customer-journey.md, раздел 8. -->
-            <p>С льготной скидкой промокод <b>не суммируется</b>&nbsp;- действует
-              что-то одно.</p>
-            <p><a href="promokody.html">Все правила промокодов</a></p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA13">
-            <span class="qa-qt">А к своей второй группе промокод применить можно?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA13"><div><div class="qa-a">
-            <p>Да. Ваш собственный промокод даёт <b>скидку 5% на детские билеты второй группы</b>, которую
-              вы записываете, но без 1000&nbsp;₽. На первую он не действует.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA14">
-            <span class="qa-qt">Действует ли Пушкинская карта?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA14"><div><div class="qa-a">
-            <p>Нет. Мы не государственное учреждение, поддержку нам никто не оказывает&nbsp;-
-              это частный коммерческий проект.</p>
-          </div></div></div>
-        </div>
-      </section>
-
-      <!-- ---------- тема 4: дорога и мероприятие ---------- -->
-      <section class="qa-group" data-tema="doroga" aria-labelledby="qaG4">
-        <h3 class="qa-gt" id="qaG4">
-          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcHome"/></svg></span>
-          Дорога и мероприятие
-        </h3>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA15">
-            <span class="qa-qt">Какой точный адрес площадки?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA15"><div><div class="qa-a">
-            <!-- Только то, что есть в business/cities/crimea/venue.md.
-                 Минуты - от Серёги, 18.09.2026. Есть ли рядом остановка,
-                 там не записано - не дописывать, пока не подтвердит. -->
-            <p><b>Симферополь, с. Новопавловка, ул.&nbsp;Севастопольская,&nbsp;134</b>.
-              35 минут от центра Симферополя, 12 минут от черты города.</p>
-            <p>Удобный подъезд для больших автобусов и легковых авто, большая парковка.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA16">
-            <span class="qa-qt">Вы организуете трансфер?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA16"><div><div class="qa-a">
-            <!-- Телефоны перевозчиков - business/cities/crimea/venue.md
-                 (партнёры возят из любой точки Крыма). -->
-            <p>Сами&nbsp;- нет: мы организаторы площадки и мероприятия, детей везут к нам.
-              Но есть перевозчики-партнёры, они возят из любой точки Крыма:</p>
-            <ul>
-              <li>Марина&nbsp;- <a href="tel:+79787690479">+7 (978) 769-04-79</a> (телеграм или вотсап)</li>
-              <li>Дополнительный&nbsp;- <a href="tel:+79787927384">+7 (978) 792-73-84</a></li>
-            </ul>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA17">
-            <span class="qa-qt">Можно вручить детям свои подарки?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA17"><div><div class="qa-a">
-            <p>Да. Предупредите нас <b>за день</b> до мероприятия и привозите.</p>
-            <p>Каждому лично Дед Мороз вручить не успеет&nbsp;- в программе не хватит времени.
-              А вот поставить подарки под ёлку мы можем: Дед Мороз сам направит
-              к ним деток.</p>
-          </div></div></div>
-        </div>
-
-        <div class="qa-item">
-          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA18">
-            <span class="qa-qt">Можно принести с собой что-то на чаепитие?</span>
-            <span class="qa-sign" aria-hidden="true"></span></button></h4>
-          <div class="qa-wrap" id="qaA18"><div><div class="qa-a">
-            <p>Нет. Чаепитие у нас символическое&nbsp;- это просто угощение от Деда Мороза,
-              и проходит оно очень быстро, всегда быстрее, чем запланировано: дети
-              выпивают чай, съедают чокопай и бегут фотографироваться и всё
-              рассматривать.</p>
-          </div></div></div>
-        </div>
-      </section>
-
-      <p class="qa-none" id="qaNone" hidden>Ничего не нашлось.
-        Попробуйте другое слово или нажмите «Все вопросы».</p>
-    </div>
-
-    <!-- Кнопка обычная, золотая (вид 1 стандарта) - выбор Серёги 11.09.2026.
-         Это последнее действие последнего экрана страницы, поэтому главное
-         → sayt-nn/standart-knopok.md -->
-    <div class="qa-cta">
-      <p class="qa-cta-t">Не нашли свой вопрос?</p>
-      <p class="qa-cta-s">Оставьте номер&nbsp;- перезвоним в течение 30 минут, ответим
-        на что угодно и подберём дату для вашей группы.</p>
-      <button class="zs-btn" type="button" data-zs="экран с ответами на вопросы"
-              data-zs-title="Спросите нас о чём угодно"
-              data-zs-sub="Перезвоним в течение 30 минут, ответим на любой вопрос и подберём дату для вашей группы.">
-        <span class="zs-t">Оставить заявку</span></button>
-    </div>
-  </div>
-</section>
-
-
-<!-- ==================== ЭКРАН 23: ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ ====================
-     Просьба Серёги 12.09.2026: «найди на ministrynn.ru экран с официальной
-     информацией и сделай в самом низу похожий, только красиво, и добавь туда
-     документы, которые там лежат фотографиями». Ставился самым нижним экраном;
-     в тот же день соседняя сессия поставила под ним заявку на светлом
-     и подвал, шов с ними держит их сугроб. Устройство, чем отличается от источника и почему поле
-     тёмное → блок «ЭКРАН 23» в стилях и sayt-nn/ustroystvo.md.
-
-     ДОКУМЕНТЫ - ТЕ ЖЕ ДВА СКАНА, что выложены на боевом ministrynn.ru:
-     уведомление о постановке на учёт ИП (ОГРНИП) и свидетельство о постановке
-     на учёт (ИНН). Сняты оттуда 12.09.2026 и переведены в webp без обрезки
-     и ретуши: документ обязан читаться таким, какой он есть.
-
-     РЕКВИЗИТЫ СВЕРЕНЫ с business/company/founder-info.md. Меняются реквизиты -
-     правь сначала там, сюда переноси.
-
-     Скрипт экрана (крупный просмотр и копирование) - в конце страницы,
-     блок «ЭКРАН 23: ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ». Без него экран остаётся рабочим:
-     сканы видно, реквизиты видно, не работает только увеличение и копирование
-     в один щелчок. -->
-<div class="of-hold">
-  <!-- Блик на шве со светлым полем ответов на вопросы. Стоит СНАРУЖИ секции:
-       у неё `overflow:hidden`, и изнутри верхнюю половину блика срезало бы. -->
-  <div class="of-blik" aria-hidden="true"></div>
-
-  <section class="cr of" id="official" aria-labelledby="ofT">
+<section class="cr of" id="official" aria-labelledby="ofT">
     <canvas class="of-sky" id="ofSky" aria-hidden="true"></canvas>
     <div class="of-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="of-grain" aria-hidden="true"></div>
@@ -13421,6 +12169,870 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       <p class="of-sr" id="ofSay" role="status" aria-live="polite"></p>
     </div>
   </section>
+<section class="cr qa" id="faq" aria-labelledby="qaT">
+  <!-- Сугроб на стыке с тёмным полем фильма (до 11.09.2026 тут стоял квиз).
+       Тот же класс, что на стыках первого, одиннадцатого, пятнадцатого
+       и девятнадцатого экранов. -->
+  <div class="cr-snow" aria-hidden="true"></div>
+  <div class="qa-glow" aria-hidden="true"><i></i><i></i></div>
+
+  <!-- Значки тем нарисованы один раз и подставляются через <use>: четыре
+       копии одного <svg> в разметке - четыре шанса, что при правке разъедутся.
+       Тот же приём, что с подарком на экране бонусов. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="qaIcTicket" viewBox="0 0 24 24">
+      <path d="M3.6 9.1V7.4A1.8 1.8 0 0 1 5.4 5.6h13.2a1.8 1.8 0 0 1 1.8 1.8v1.7a2.9 2.9 0 0 0 0 5.8v1.7a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8v-1.7a2.9 2.9 0 0 0 0-5.8Z"/>
+      <path d="M14.2 5.6v2.1M14.2 11v2M14.2 16.3v2.1"/>
+    </symbol>
+    <symbol id="qaIcAdults" viewBox="0 0 24 24">
+      <circle cx="9.2" cy="8" r="3.1"/>
+      <path d="M3.4 19.4a5.8 5.8 0 0 1 11.6 0"/>
+      <path d="M16.1 5.2a3.1 3.1 0 0 1 0 5.9M17.6 14.3a5.8 5.8 0 0 1 3 5.1"/>
+    </symbol>
+    <symbol id="qaIcRub" viewBox="0 0 24 24">
+      <path d="M8.6 20V4.6h4.6a4.4 4.4 0 0 1 0 8.8H8.6"/>
+      <path d="M6.4 16.6h7.4"/>
+    </symbol>
+    <symbol id="qaIcHome" viewBox="0 0 24 24">
+      <path d="M3.8 10.4 12 4l8.2 6.4"/>
+      <path d="M5.7 12v6.6a1.6 1.6 0 0 0 1.6 1.6h9.4a1.6 1.6 0 0 0 1.6-1.6V12"/>
+      <path d="M10 20.2v-4.6h4v4.6"/>
+    </symbol>
+  </svg>
+
+  <div class="cr-cont">
+    <p class="qa-eyebrow">Вопросы и ответы · Крым</p>
+    <h2 class="qa-t" id="qaT"><span class="qa-red">Здесь ответ</span>
+      <!-- Перенос только на телефоне: на компьютере строка идёт целиком
+           (просьба Серёги 12.09.2026). Пробел перед <br> оставлен нарочно -
+           когда перенос спрятан, он и склеивает половины заголовка. -->
+      <br class="qa-br"><span class="qa-blue">на любой вопрос</span></h2>
+    <p class="qa-lead">Быстрее найти ответ здесь, чем писать менеджеру. Собрали всё,
+      о чём спрашивают чаще всего&nbsp;- про группу, деньги, дорогу и сам праздник.</p>
+
+    <!-- ПОИСК И ЧИПЫ СПРЯТАНЫ В РАЗМЕТКЕ, показывает их скрипт. Вся их работа
+         на нём и держится: без JS поле в полную ширину и пять кнопок тем молча
+         ничего не делали бы - человек печатает слово, список не меняется,
+         жмёт тему, ничего не происходит. Это хуже, чем если бы их не было:
+         выглядит как сломанный сайт. А читать экран без JS можно и так - все
+         восемнадцать ответов лежат раскрытыми. -->
+    <div class="qa-tools" id="qaTools" hidden>
+
+    <!-- Поиск ищет и по вопросам, и по тексту ответов: человек чаще помнит
+         слово из ответа («промокод», «Ольгино»), чем формулировку вопроса. -->
+    <!-- Это <div>, а не <label>, хотя внутри поле: в метку нельзя класть
+         интерактивные элементы, а внутри лежит кнопка очистки. С <label>
+         щелчок по крестику считался бы ещё и щелчком по полю. Подписи
+         у поля всё равно нет - её заменяет aria-label. -->
+    <div class="qa-find">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.5 15.5 20 20"/>
+      </svg>
+      <input type="search" id="qaFind" placeholder="Поиск по вопросам" autocomplete="off"
+             aria-label="Поиск по вопросам и ответам">
+      <button class="qa-clear" id="qaClear" type="button" aria-label="Очистить поиск" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="qa-chips" id="qaChips" role="group" aria-label="Темы вопросов">
+      <button class="qa-chip" type="button" data-tema="all" aria-pressed="true">Все вопросы <i>18</i></button>
+      <button class="qa-chip" type="button" data-tema="bilety" aria-pressed="false">Группа и билеты <i>5</i></button>
+      <button class="qa-chip" type="button" data-tema="vzroslye" aria-pressed="false">Взрослые в группе <i>4</i></button>
+      <button class="qa-chip" type="button" data-tema="oplata" aria-pressed="false">Оплата и скидки <i>5</i></button>
+      <button class="qa-chip" type="button" data-tema="doroga" aria-pressed="false">Дорога и мероприятие <i>4</i></button>
+    </div>
+
+    </div><!-- /.qa-tools -->
+
+    <!-- Область для читалки: скрипт пишет сюда «Нашлось 3 ответа» после
+         каждого нажатия на чип и каждой буквы в поиске. Зрячий видит это сам -
+         список укорачивается на глазах, - а голосу без такой области поиск
+         и чипы не сообщают ничего. role="status" уже подразумевает
+         aria-live="polite", но пишем оба: старые читалки понимают только его. -->
+    <p class="qa-sr" id="qaStatus" role="status" aria-live="polite"></p>
+
+    <div class="qa-list" id="qaList">
+
+      <!-- ---------- тема 1: группа и билеты ---------- -->
+      <section class="qa-group" data-tema="bilety" aria-labelledby="qaG1">
+        <h3 class="qa-gt" id="qaG1">
+          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcTicket"/></svg></span>
+          Группа и билеты
+        </h3>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA1">
+            <span class="qa-qt">Сколько детей должно быть в группе?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA1"><div><div class="qa-a">
+            <p>Организованной группой считается группа <b>от 20 детей</b>&nbsp;- на неё
+              действуют цены из таблицы выше и все бонусы. Взрослые в это число не входят.</p>
+            <!-- ПРИЧИНУ НЕ ДОПИСЫВАТЬ. Сначала тут стояло «больше в избе становится
+                 тесно, и программа теряет в качестве» - выдумка этого экрана: такого
+                 нет ни в business/, ни на боевом ministrynn.ru/info. Это публичное
+                 заявление, что качество нашей программы зависит от числа детей,
+                 и бизнес его не согласовывал. Захочется объяснить «почему» -
+                 сначала завести формулировку в business/cities/crimea/venue.md. -->
+            <p>Максимум в Крыму&nbsp;- <b>до 45 детей</b> в группе.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA2">
+            <span class="qa-qt">А если не наберётся 20 детей?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA2"><div><div class="qa-a">
+            <p>Есть два пути, и оба рабочие:</p>
+            <ul>
+              <li>Если детей <b>16-19</b>, вы можете приехать к нам <b>в январе по той же цене</b>&nbsp;-
+                мы добавим в вашу группу около 10 ребят из другой не собравшейся группы.</li>
+              <li>Или <b>выкупить 20 детских билетов</b>, даже если детей меньше, и пойти
+                своей маленькой группой на выбранную дату.</li>
+            </ul>
+            <p>Предоплата <b>5000&nbsp;₽ возвратная</b> в течение 5 дней с момента внесения.
+              Поэтому за эти пять дней лучше окончательно понять, наберётся ли 20 детей.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA4">
+            <span class="qa-qt">Можно докупить детские билеты позже?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA4"><div><div class="qa-a">
+            <p>Да, но не позднее чем <b>за 3 дня до мероприятия</b>&nbsp;- тогда цена сохраняется.</p>
+            <p>На месте, в день праздника, детские билеты докупить нельзя: заготовки
+              для мастер-класса и угощение готовятся заранее, по числу детей в группе.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA5">
+            <span class="qa-qt">А взрослые билеты можно докупить прямо на мероприятии?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA5"><div><div class="qa-a">
+            <p>В крайнем случае&nbsp;- да, такое бывало. Но при двух условиях: взрослых должно
+              быть не больше допустимого для вашей группы (сколько именно&nbsp;- в вопросе
+              «Сколько родителей можно взять с собой?»), и цена в день мероприятия будет
+              <b>на 200-300&nbsp;₽ выше</b>.</p>
+            <p>Поэтому лучше определиться заранее и купить дешевле. Взрослые билеты
+              невозвратные, и скидки на них не действуют.</p>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- тема 2: взрослые в группе ---------- -->
+      <section class="qa-group" data-tema="vzroslye" aria-labelledby="qaG2">
+        <h3 class="qa-gt" id="qaG2">
+          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcAdults"/></svg></span>
+          Взрослые в группе
+        </h3>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA6">
+            <span class="qa-qt">Учитель идёт бесплатно? Какие бонусы у группы?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA6"><div><div class="qa-a">
+            <p>Для организованной группы от 20 детей:</p>
+            <ul>
+              <li><b>4 сопровождающих взрослых</b>&nbsp;- бесплатно;</li>
+              <!-- ИТОГОВУЮ ЦИФРУ НЕ ПИСАТЬ. Тут стояло «итого пятеро взрослых
+                   проходят бесплатно» - арифметика по нашим же пунктам, но
+                   такого числа нет ни в business/, ни на боевом сайте, и
+                   менеджер по телефону называет другой состав. Пункты
+                   перечислены ровно как на экране 16 (`.gb-list`); расхождение
+                   с business/ (там 5 сопровождающих) не разведено -
+                   см. business/core/customer-journey.md, раздел 9. -->
+              <li><b>1 взрослый билет в подарок</b> организатору группы;</li>
+              <li><b>1 детский билет в подарок</b> (21-й), обычно его отдают организатору;</li>
+              <li>родителей развлекаем отдельно и угощаем игристым или чаем;</li>
+              <li><b>скидка 5%</b> детям участников СВО, инвалидам и многодетным семьям.</li>
+            </ul>
+            <p>Обычно в число бесплатных взрослых входят классный руководитель
+              и организатор группы.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA7">
+            <span class="qa-qt">Сколько стоит дополнительный взрослый билет?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA7"><div><div class="qa-a">
+            <!-- Цена живёт классом `.pr-adult`: её каждый месяц пересчитывает
+                 скрипт экрана цен. Число в разметке - сентябрьское, оно же
+                 запасное, если JS выключен. -->
+            <p>Взрослый билет в организованной группе&nbsp;- <b class="pr-adult" data-base="700">от 700&nbsp;₽</b>. Цена одна на все даты сезона.</p>
+            <!-- КЛАСС-КРЮЧОК ОБЯЗАТЕЛЕН. Последнее повышение сезона - 1 декабря,
+                 дальше расти нечему, и обещание роста врало бы весь декабрь
+                 и январь - на самом пике трафика. Скрипт экрана цен переписывает
+                 эту фразу так же, как свою собственную под таблицей. Свой класс,
+                 а не `.pr-grow`: у того есть CSS (по центру, 74ch, красный <b>),
+                 внутри карточки ответа он всё изуродует. Без JS в разметке
+                 остаётся сентябрьский вариант - он верен до 1 ноября. -->
+            <p class="pr-grow-adult">Дальше она вырастет <b>на 100&nbsp;₽ с 1 ноября и ещё на 100&nbsp;₽
+              с 1 декабря</b>. Дата закрепляется за вами по той цене, которая
+              была в день брони.</p>
+            <p>Актуальная стоимость семейного посещения указана у каждого <a href="#prices">свободного сеанса</a>.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA8">
+            <span class="qa-qt">Сколько родителей можно взять с собой?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA8"><div><div class="qa-a">
+            <p>Чем больше в группе детей, тем меньше в избе места для взрослых.
+              Считаем всех родителей вместе&nbsp;- и бесплатных, и платных:</p>
+            <ul>
+              <li><b>21 ребёнок</b>&nbsp;- до 12 родителей;</li>
+              <li><b>30 детей</b>&nbsp;- до 10 родителей;</li>
+              <li><b>35 детей и больше</b>&nbsp;- 7-8 родителей.</li>
+            </ul>
+            <p>Плюс-минус два человека обсуждаемо. И если у вас позднее время
+              (например, 20:00), взрослых обычно можно взять больше&nbsp;- скажите менеджеру,
+              посмотрим по вашей дате.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA9">
+            <span class="qa-qt">А что делают родители, пока дети на программе?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA9"><div><div class="qa-a">
+            <p>Взрослые часто в шутку пишут, что им понравилось больше, чем детям :)</p>
+            <p>Родители ждут в новогоднем зале с большим камином и детализированными
+              фотозонами&nbsp;- у нас вообще весь дом одна сплошная фотозона. Мы угощаем вас
+              игристым или чаем, и не один раз. К вам спустится наш Дед Мороз&nbsp;- с такой
+              бородой и костюмом, каких вы не видели ни на одном мероприятии. Будут
+              хороводы, стихи, новогодние песни, смех и шутки.</p>
+            <p>А ещё можно подняться в кабинет Деда Мороза, посмотреть на карамельный
+              мастер-класс и полюбоваться авторской выставкой уникальных леденцов.</p>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- тема 3: оплата и скидки ---------- -->
+      <section class="qa-group" data-tema="oplata" aria-labelledby="qaG3">
+        <h3 class="qa-gt" id="qaG3">
+          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcRub"/></svg></span>
+          Оплата и скидки
+        </h3>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA10">
+            <span class="qa-qt">Оплата переводом или официальный платёж?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA10"><div><div class="qa-a">
+            <p>Только официально, в белую. <b>Никаких переводов по номеру телефона
+              и никакого СБП на физическое лицо.</b></p>
+            <p>Оплата идёт через интернет-эквайринг на расчётный счёт
+              <b>ИП Киричок С.&nbsp;В., ИНН 910314959705</b>. Мы работаем с сервисом СБП
+              для юридических лиц с эквайрингом от Альфа-банка&nbsp;- не путайте с СБП
+              для физлиц, это другое.</p>
+            <p>После оплаты вы получите фискальный чек. Можете не переживать,
+              на мошенников вы не попали :)</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA11">
+            <span class="qa-qt">Есть ли скидки льготникам и какие нужны документы?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA11"><div><div class="qa-a">
+            <p>Да, <b>скидка 5%</b>&nbsp;- многодетным семьям, инвалидам и детям участников СВО.</p>
+            <p>При окончательном расчёте нужно прислать менеджеру фото подтверждающих
+              документов. Какие именно&nbsp;- родители со льготами обычно знают.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA12">
+            <span class="qa-qt">У меня есть промокод. Как его применить?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA12"><div><div class="qa-a">
+            <!-- Правила промокодов обновлены 17.09.2026 (plans/2026-09-13-promokody.md):
+                 код называют до ВНЕСЕНИЯ ПРЕДОПЛАТЫ (формулировка с 18.09.2026), можно в заявке на сайте, только для групп.
+                 Полные правила - promokody.html. -->
+            <p>Назовите промокод менеджеру или укажите его в заявке на сайте&nbsp;-
+              <b>до внесения предоплаты</b>. После предоплаты промокод не действует. Скидка 5% на детские
+              билеты учитывается при окончательном расчёте.</p>
+            <p>Применить можно промокод, которым с вами <b>поделились</b>. Промокоды
+              действуют только для групп, прошлогодние промокоды не действуют.</p>
+            <p><b>Обмениваться промокодами нельзя.</b> Если два организатора применили
+              промокоды друг друга, засчитывается только тот, который применили раньше&nbsp;-
+              по нему и скидка группе, и выплата 1000&nbsp;₽ владельцу. Второй промокод
+              не принимается.</p>
+            <!-- ОГОВОРКА ОБЯЗАТЕЛЬНА. Рядом лежат три ответа подряд, и в каждом
+                 по 5%: льгота, чужой промокод, свой промокод на вторую группу.
+                 Без этой строки многодетная семья с чужим промокодом складывает
+                 их в 10% и узнаёт правду на окончательном расчёте, когда деньги
+                 с родителей уже собраны. В голосовом канале оговорка есть
+                 (business/robot/intents/logistika-skidki.md, интент LOG-09),
+                 на сайте её не было. Источник правила -
+                 business/core/customer-journey.md, раздел 8. -->
+            <p>С льготной скидкой промокод <b>не суммируется</b>&nbsp;- действует
+              что-то одно.</p>
+            <p><a href="promokody.html">Все правила промокодов</a></p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA13">
+            <span class="qa-qt">А к своей второй группе промокод применить можно?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA13"><div><div class="qa-a">
+            <p>Да. Ваш собственный промокод даёт <b>скидку 5% на детские билеты второй группы</b>, которую
+              вы записываете, но без 1000&nbsp;₽. На первую он не действует.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA14">
+            <span class="qa-qt">Действует ли Пушкинская карта?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA14"><div><div class="qa-a">
+            <p>Нет. Мы не государственное учреждение, поддержку нам никто не оказывает&nbsp;-
+              это частный коммерческий проект.</p>
+          </div></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- тема 4: дорога и мероприятие ---------- -->
+      <section class="qa-group" data-tema="doroga" aria-labelledby="qaG4">
+        <h3 class="qa-gt" id="qaG4">
+          <span class="qa-gic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#qaIcHome"/></svg></span>
+          Дорога и мероприятие
+        </h3>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA15">
+            <span class="qa-qt">Какой точный адрес площадки?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA15"><div><div class="qa-a">
+            <!-- Только то, что есть в business/cities/crimea/venue.md.
+                 Минуты - от Серёги, 18.09.2026. Есть ли рядом остановка,
+                 там не записано - не дописывать, пока не подтвердит. -->
+            <p><b>Симферополь, с. Новопавловка, ул.&nbsp;Севастопольская,&nbsp;134</b>.
+              35 минут от центра Симферополя, 12 минут от черты города.</p>
+            <p>Удобный подъезд для больших автобусов и легковых авто, большая парковка.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA16">
+            <span class="qa-qt">Вы организуете трансфер?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA16"><div><div class="qa-a">
+            <!-- Телефоны перевозчиков - business/cities/crimea/venue.md
+                 (партнёры возят из любой точки Крыма). -->
+            <p>Сами&nbsp;- нет: мы организаторы площадки и мероприятия, детей везут к нам.
+              Но есть перевозчики-партнёры, они возят из любой точки Крыма:</p>
+            <ul>
+              <li>Марина&nbsp;- <a href="tel:+79787690479">+7 (978) 769-04-79</a> (телеграм или вотсап)</li>
+              <li>Дополнительный&nbsp;- <a href="tel:+79787927384">+7 (978) 792-73-84</a></li>
+            </ul>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA17">
+            <span class="qa-qt">Можно вручить детям свои подарки?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA17"><div><div class="qa-a">
+            <p>Да. Предупредите нас <b>за день</b> до мероприятия и привозите.</p>
+            <p>Каждому лично Дед Мороз вручить не успеет&nbsp;- в программе не хватит времени.
+              А вот поставить подарки под ёлку мы можем: Дед Мороз сам направит
+              к ним деток.</p>
+          </div></div></div>
+        </div>
+
+        <div class="qa-item">
+          <h4 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qaA18">
+            <span class="qa-qt">Можно принести с собой что-то на чаепитие?</span>
+            <span class="qa-sign" aria-hidden="true"></span></button></h4>
+          <div class="qa-wrap" id="qaA18"><div><div class="qa-a">
+            <p>Нет. Чаепитие у нас символическое&nbsp;- это просто угощение от Деда Мороза,
+              и проходит оно очень быстро, всегда быстрее, чем запланировано: дети
+              выпивают чай, съедают чокопай и бегут фотографироваться и всё
+              рассматривать.</p>
+          </div></div></div>
+        </div>
+      </section>
+
+      <p class="qa-none" id="qaNone" hidden>Ничего не нашлось.
+        Попробуйте другое слово или нажмите «Все вопросы».</p>
+    </div>
+
+    <!-- Кнопка обычная, золотая (вид 1 стандарта) - выбор Серёги 11.09.2026.
+         Это последнее действие последнего экрана страницы, поэтому главное
+         → sayt-nn/standart-knopok.md -->
+    <div class="qa-cta">
+      <p class="qa-cta-t">Не нашли свой вопрос?</p>
+      <p class="qa-cta-s">Оставьте номер&nbsp;- перезвоним в течение 30 минут, ответим
+        на что угодно и подберём дату для вашей группы.</p>
+      <button class="zs-btn" type="button" data-zs="экран с ответами на вопросы"
+              data-zs-title="Спросите нас о чём угодно"
+              data-zs-sub="Перезвоним в течение 30 минут, ответим на любой вопрос и подберём дату для вашей группы.">
+        <span class="zs-t">Оставить заявку</span></button>
+    </div>
+  </div>
+</section></details>
+
+
+<!-- ==================== ЭКРАН 16: УСЛОВИЯ И БОНУСЫ ДЛЯ ГРУПП ====================
+     Копия блока «Условия и бонусы для групп» с боевого ministrynn.ru, набранная
+     нашим стилем. Устройство и замеры → блок «ЭКРАН 16» в стилях выше.
+
+     ТЕКСТ - НЕ ВЫДУМАННЫЙ. Пять пунктов взяты с боевого сайта и сверены с
+     business/core/customer-journey.md (раздел 9 «Бонусы для организованных
+     групп от 20 детей») и business/core/sales-objections.md. МЕНЯЕШЬ УСЛОВИЯ -
+     правь сначала там, а сюда переноси: сайт тут не источник, а витрина.
+
+     У КАРТИНКИ МЕТКА ВЕРСИИ `?v=2`. Имя файла останется прежним, а кадр
+     Серёга ещё может поменять - без метки браузер покажет старый из кеша.
+     Меняешь фотографию - поднимай число сразу у обоих файлов.
+
+     ПОДАРОК НАРИСОВАН ОДИН РАЗ и подставлен пять раз через <use>: пять копий
+     одного и того же <svg> в разметке - это пять шансов, что при правке они
+     разъедутся. -->
+
+
+
+<!-- ==================== ЭКРАН 21: КВИЗ «расчёт стоимости для класса» ====================
+     СТОИТ СРАЗУ ЗА ЭКРАНОМ УСЛОВИЙ ДЛЯ ГРУПП - перенесён туда 11.09.2026
+     по просьбе Серёги (до этого был самым нижним). Копия шестого
+     экрана боевого ministrynn.ru: те же четыре шага, те же варианты ответов
+     и те же надписи на кнопках («Начать!», «Ответить», «Рассчитать стоимость
+     и получить подарок»). Дизайн свой - в стиле основной формы заявки:
+     то же ночное небо и то же окно, что у экранов 5 и 11.
+
+     ВСЕ ШАГИ ЛЕЖАТ В РАЗМЕТКЕ СРАЗУ, скрипт только переставляет `hidden`:
+     без JS человек и поисковик видят весь текст квиза, а не пустую коробку.
+
+     КНОПКАМ КВИЗА НЕЛЬЗЯ ДАВАТЬ `data-zs`: этот атрибут открывает общее окно
+     заявки поверх страницы, и вместо следующего шага человек получил бы
+     вторую форму. Заявку отсюда отправляет своя форма через window.zsBind.
+
+     Устройство и почему шов держит блик → блок «ЭКРАН 21» в стилях выше
+     и sayt-nn/ustroystvo.md. -->
+<div class="kv-hold">
+<!-- Блик на шве с белым экраном бонусов. Стоит СНАРУЖИ секции: у неё
+     `overflow:hidden`, и изнутри верхнюю половину блика срезало бы. -->
+<div class="kv-blik" aria-hidden="true"></div>
+
+</div>
+
+
+<!-- ==================== ЭКРАН 17: О НАШЕМ ДЕДЕ МОРОЗЕ ====================
+     Последний экран страницы. Десять фотографий Деда Мороза одной бегущей
+     лентой во всю ширину окна, на ночном небе. Устройство, скорость и почему
+     поле тёмное → блок «ЭКРАН 17» в стилях выше и sayt-nn/ustroystvo.md.
+
+     ПОРЯДОК КАДРОВ - НЕ ПО НОМЕРАМ ФАЙЛОВ, А ПО СМЫСЛУ: похожие сюжеты
+     (два «за столом», два на красном занавесе, четыре «с детьми») разведены
+     минимум через один - то же правило, что у ленты второго экрана.
+     Переставить кадр = переставить <figure>; имена файлов трогать не нужно.
+
+     `dm-start` НА ШЕСТОМ КАДРЕ - тот, что стоит ровно посередине окна, когда
+     экран открывается (просьба Серёги 10.09.2026). Скрипт считает по нему
+     начальный сдвиг ленты. Переносишь метку на другой кадр - середина
+     переедет за ней, больше править нечего.
+
+     `?v=2` У ШЕСТОГО КАДРА - метка версии. 12.09.2026 у него срезали белую
+     кромку окна по верху и положили файл под тем же именем; без метки браузер
+     Серёги продолжал показывать старый кадр с полосой из кеша
+     → lessons/zamena-kartinki-pod-tem-zhe-imenem.md
+     Заменишь этот файл снова - подними число.
+
+     Картинки и эта разметка сделаны `sayt-nn/instrumenty/ded_moroz.py`.
+     Меняешь набор снимков - гоняй его, а не правь ширины руками: без верной
+     ширины лента прыгает, пока кадры грузятся. -->
+<div class="dm-hold">
+<div class="dm-blik" aria-hidden="true"></div>
+<section class="cr dm" id="ded" aria-labelledby="dmT">
+  <div class="dm-glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="dm-grain" aria-hidden="true"></div>
+
+  <div class="cr-cont">
+    <h2 class="dm-t" id="dmT">О нашем Деде Морозе дети говорят<br>
+      <span class="dm-q">«А этот, видимо, настоящий»!</span></h2>
+    <p class="dm-lead">Потрясающие актёры (мужчины 50-60 лет) без грима, высокие,
+      статные, харизматичные! А какая борода! Из настоящего волоса буйвола!</p>
+  </div>
+
+  <!-- Лента стоит снаружи `.cr-cont`: она идёт во всю ширину окна. -->
+  <div class="dm-wrap" id="dmWrap">
+    <div class="dm-band" id="dmBand">
+      <figure class="dm-card"><img src="ded/f01.webp" width="936" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз за столом разбирает письма детей: настольная лампа, ёлка, старая книга"></figure>
+      <figure class="dm-card"><img src="ded/f02.webp" width="830" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз с посохом наклонился к мальчику и девочке, снимок снизу"></figure>
+      <figure class="dm-card"><img src="ded/f03.webp" width="906" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз в синих рукавицах на фоне красного занавеса, борода до пояса"></figure>
+      <figure class="dm-card"><img src="ded/f04.webp" width="966" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз со светящимся посохом рядом с мальчиком у окна с морозным узором"></figure>
+      <figure class="dm-card"><img src="ded/f05.webp" width="938" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз в синей шубе у наряженной ёлки и камина в бревенчатой избе"></figure>
+      <figure class="dm-card dm-start"><img src="ded/f06.webp?v=2" width="999" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз развёл руки навстречу детям: настоящий дедушка без грима, борода из волоса буйвола"></figure>
+      <figure class="dm-card"><img src="ded/f07.webp" width="859" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз в кабинете со свечами и старыми книгами"></figure>
+      <figure class="dm-card"><img src="ded/f08.webp" width="952" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Девочка обнимает Деда Мороза у ёлки, в руке карамельный леденец"></figure>
+      <figure class="dm-card"><img src="ded/f09.webp" width="998" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дед Мороз с посохом в дверях бревенчатого дома"></figure>
+      <figure class="dm-card"><img src="ded/f10.webp" width="857" height="860"
+           loading="lazy" decoding="async" draggable="false"
+           alt="Дети окружили Деда Мороза под вывеской «Министерство Новогодних Дел»"></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ==================== ЭКРАН 18: ГАЗЕТКА НА ПАМЯТЬ ====================
+     Синее поле с переливом, коллаж из трёх газеток и золотая пунктирная
+     рамка за ним. Сделан 10.09.2026 по макету Серёги
+     (`~/Desktop/новый сайт/экран газетка.png`). Устройство, доли рамки
+     и почему коллаж одной картинкой → блок «ЭКРАН 18» в стилях выше
+     и sayt-nn/ustroystvo.md.
+
+     РАМКА ЛЕЖИТ ПОД КАРТИНКОЙ: коллаж накрывает её газетками, а сквозь
+     прозрачные места пунктир видно. Менять её размер - процентами
+     в `.gz-ramka`, а не числами внутри `viewBox`: viewBox держит толщину
+     штриха и скругление углов. -->
+<div class="gz-hold">
+<div class="gz-blik" aria-hidden="true"></div>
+<section class="cr gz" id="press" aria-labelledby="gzT">
+  <div class="gz-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gz-grain" aria-hidden="true"></div>
+
+  <div class="cr-cont">
+    <h2 class="gz-t" id="gzT"><span class="gz-y">Каждая группа получит</span> газетку<br class="gz-br">
+      со своим фото и статьей на память!</h2>
+    <p class="gz-lead">В этом году новый космический шаблон!</p>
+
+    <div class="gz-art">
+      <svg class="gz-ramka" viewBox="0 0 1884 1000" preserveAspectRatio="none"
+           aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="1878" height="994" rx="60" ry="60" fill="none"
+              stroke="#FFE09C" stroke-width="5" stroke-dasharray="5 16"></rect>
+      </svg>
+      <img src="v2-gaz.webp" srcset="v2-gaz-1100.webp 1100w, v2-gaz.webp 2000w"
+           sizes="(max-width:767px) 100vw, min(71vw, 1094px)"
+           width="2000" height="1019" loading="lazy" decoding="async"
+           alt="Три новогодние газетки «Новогодняя пресса» с общими фотографиями групп и статьёй про поход в Министерство Новогодних Дел, рядом старинный фотоаппарат, еловые ветки, шишки и леденец">
+    </div>
+
+    <!-- Обычная золотая кнопка (вид 1 стандарта) - выбор Серёги 10.09.2026.
+         Надпись и повадки те же, что у кнопок «Получить предложение в МАХ»
+         на экранах цен и карамельного мастер-класса: ссылки на МАХ у нас пока нет,
+         поэтому кнопка открывает общее окно заявки с меткой места.
+         Появится ссылка - меняется только обработчик. -->
+    <div class="gz-cta">
+      <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ==================== ЭКРАН 19: РАЗВЛЕКАЕМ И УГОЩАЕМ РОДИТЕЛЕЙ ====================
+     Предпоследний экран: под ним стоит фильм о проекте (ЭКРАН 20).
+     Белое снежное поле, карусель из пяти снимков
+     и кнопка заявки. Копия последнего «взрослого» блока боевого ministrynn.ru:
+     текст и картинки оттуда. Устройство → блок «ЭКРАН 19» в стилях выше
+     и sayt-nn/ustroystvo.md.
+
+     ПЕРВЫЙ СНИМОК - КОЛЛАЖ ИЗ ТРЁХ ЖИВЫХ КАДРОВ (чокаются, хоровод, поднос
+     с игристым), остальные четыре - отзывы мам поверх фотографии. Порядок
+     такой намеренно: сначала само угощение, потом слова тех, кого угощали.
+     Меняешь порядок - правь список KARTOCHKI в `sayt-nn/instrumenty/roditeli.py`
+     и гоняй его, а не переставляй файлы руками: ширина и высота в атрибутах
+     должны совпадать с картинкой, иначе лента прыгнет, пока снимки грузятся.
+
+     ПЕРВЫЕ ТРИ БЕЗ `loading="lazy"` - они видны сразу на компьютере. Дальше
+     соседей греет скрипт: внутри ленты с `overflow:hidden` ленивая загрузка
+     срабатывает уже после переезда. -->
+<section class="cr rd" id="parents" aria-labelledby="rdT">
+  <div class="cr-snow" aria-hidden="true"></div>
+  <div class="rd-glow" aria-hidden="true"><i></i><i></i></div>
+
+  <div class="cr-cont">
+    <div class="cr-n">
+      <h2 class="cr-t cr-h2" id="rdT"><span class="cr-red"><strong>РАЗВЛЕКАЕМ И УГОЩАЕМ </strong></span><span class="cr-blue"><strong>РОДИТЕЛЕЙ!</strong></span></h2>
+    </div>
+
+    <div class="cr-n"><p class="cr-t cr-lead rd-lead">Праздничное игристое, вкусный чай, хороводы,
+      стишки на стульчике, игры, обнимашки и фото с Дедом Морозом&nbsp;- обязательно для каждой группы!</p></div>
+
+    <div class="rd-view" id="rdView" role="group" aria-roledescription="карусель"
+         aria-label="Фотографии родителей на программе и их отзывы">
+      <div class="rd-strip" id="rdStrip">
+        <figure class="rd-card"><img src="rod/r1.webp" width="900" height="1524"
+             decoding="async" draggable="false"
+             alt="Три кадра стопкой: мамы в колпаках чокаются стаканчиками, хоровод у стены с надписью «Карамельная фабрика Деда Мороза», поднос с игристым и чаем"></figure>
+        <figure class="rd-card"><img src="rod/r2.webp" width="638" height="971"
+             decoding="async" draggable="false"
+             alt="Мама держит Деда Мороза за руки, поверх снимка отзыв: «И дети, и взрослые получили массу положительных эмоций»"></figure>
+        <figure class="rd-card"><img src="rod/r3.webp" width="610" height="908"
+             decoding="async" draggable="false"
+             alt="Мама с Дедом Морозом у наряженной ёлки, поверх снимка отзыв: «Не знаю как детям - а мамам очень понравилось»"></figure>
+        <figure class="rd-card"><img src="rod/r4.webp" width="614" height="929" loading="lazy"
+             decoding="async" draggable="false"
+             alt="Мама в розовом пиджаке под руку с Дедом Морозом, поверх снимка отзыв: «Это было просто шикарно, мамочкам больше понравилось»"></figure>
+        <figure class="rd-card"><img src="rod/r5.webp" width="900" height="1406" loading="lazy"
+             decoding="async" draggable="false"
+             alt="Мама отдыхает в кресле у ёлки, под снимком её рассказ о том, как сопровождающие мамы водили хоровод с Дедом Морозом и пели"></figure>
+      </div>
+      <button class="rd-nav rd-prev" id="rdPrev" type="button" aria-label="Предыдущие снимки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="rd-nav rd-next" id="rdNext" type="button" aria-label="Следующие снимки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="rd-dots" id="rdDots" aria-label="Страницы карусели"></div>
+
+    <div class="rd-send">
+      <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== ЭКРАН 19Б: СТЕНА ОТЗЫВОВ ====================
+     Бегущая лента скриншотов отзывов на ночном небе и кнопка на страницу,
+     где лежат все. Стоит между экраном про родителей и фильмом - так же,
+     как на боевом ministrynn.ru. Устройство, скорость и почему поле тёмное
+     → блок «ЭКРАН 19Б» в стилях выше и sayt-nn/ustroystvo.md.
+
+     КАЖДЫЙ КАДР - ССЫЛКА НА otzyvy.html#oN: там этот отзыв сразу открывается
+     крупно. Мелким скрин не читается ни при какой высоте кадра, поэтому
+     «прочитать» на главной - это всегда перейти. Номер в адресе - номер
+     карточки на странице отзывов, поэтому порядок кадров тут и порядок
+     кладки там обязаны совпадать: и то и другое печатает otzyvy.py.
+
+     В ЛЕНТЕ ШЕСТНАДЦАТЬ КАДРОВ ИЗ ДВАДЦАТИ ВОСЬМИ (LENTA в otzyvy.py). Число
+     менялось вслед за размером кадра: восемь при крупном кадре, все тринадцать
+     при мелком (петля из восьми укладывалась в 1968 px и повторялась почти
+     сразу), шестнадцать - когда пришёл набор Серёги с Яндекс Карт. Остальные
+     двенадцать ждут на своей странице, за кнопкой.
+
+     КАДР ПОКАЗЫВАЕТ МЕЛКУЮ ВЕРСИЮ СКРИНА (`otz/s/`, 560 px). Крупная (900 px)
+     нужна только окну просмотра на странице отзывов, и тянуть её в ленту
+     значило бы возить по главной лишние три мегабайта. -->
+<div class="oz-hold">
+<div class="oz-blik" aria-hidden="true"></div>
+<section class="cr oz" id="otzyvy" aria-labelledby="ozT">
+  <div class="oz-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="oz-grain" aria-hidden="true"></div>
+
+  <div class="cr-cont">
+    <!-- Пять звёзд: по ним сразу видно, что экран про отзывы. Для читалки
+         это одна картинка с подписью, а не пять безымянных значков. -->
+    <p class="oz-stars" role="img" aria-label="Пять звёзд из пяти">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.6l3.9 9.9L30 13.5l-7.9 6.1 2.9 10.1L16 23.6 7 29.7l2.9-10.1L2 13.5l10.1-1z"/></svg>
+    </p>
+    <h2 class="oz-t" id="ozT">Более 1000 реальных текстовых отзывов<br>
+      <span class="oz-q">только с прошлого сезона!</span></h2>
+    <p class="oz-lead">Вот несколько случайных из них. Это скриншоты с Яндекс Карт
+      как есть — с именами, датами и оценками. Нажмите на любой, чтобы открыть
+      все отзывы.</p>
+  </div>
+
+  <!-- Лента стоит снаружи `.cr-cont`: она идёт во всю ширину окна. -->
+  <div class="oz-wrap" id="ozWrap">
+    <div class="oz-band" id="ozBand">
+      <a class="oz-card" href="otzyvy.html#o1" draggable="false">
+        <img src="otz/s/ya01.webp" width="560" height="645"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 1)"></a>
+      <a class="oz-card" href="otzyvy.html#o2" draggable="false">
+        <img src="otz/s/ya02.webp" width="560" height="353"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 2)"></a>
+      <a class="oz-card" href="otzyvy.html#o3" draggable="false">
+        <img src="otz/s/ya03.webp" width="560" height="610"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 3)"></a>
+      <a class="oz-card" href="otzyvy.html#o4" draggable="false">
+        <img src="otz/s/ya04.webp" width="560" height="363"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 4)"></a>
+      <a class="oz-card" href="otzyvy.html#o5" draggable="false">
+        <img src="otz/s/ya05.webp" width="560" height="610"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 5)"></a>
+      <a class="oz-card" href="otzyvy.html#o6" draggable="false">
+        <img src="otz/s/ya06.webp" width="560" height="368"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 6)"></a>
+      <a class="oz-card" href="otzyvy.html#o7" draggable="false">
+        <img src="otz/s/ya07.webp" width="560" height="609"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 7)"></a>
+      <a class="oz-card" href="otzyvy.html#o8" draggable="false">
+        <img src="otz/s/ya08.webp" width="560" height="377"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 8)"></a>
+      <a class="oz-card" href="otzyvy.html#o9" draggable="false">
+        <img src="otz/s/ya09.webp" width="560" height="603"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 9)"></a>
+      <a class="oz-card" href="otzyvy.html#o10" draggable="false">
+        <img src="otz/s/ya10.webp" width="560" height="381"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 10)"></a>
+      <a class="oz-card" href="otzyvy.html#o11" draggable="false">
+        <img src="otz/s/ya11.webp" width="560" height="600"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 11)"></a>
+      <a class="oz-card" href="otzyvy.html#o12" draggable="false">
+        <img src="otz/s/ya12.webp" width="560" height="392"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 12)"></a>
+      <a class="oz-card" href="otzyvy.html#o13" draggable="false">
+        <img src="otz/s/ya13.webp" width="560" height="598"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 13)"></a>
+      <a class="oz-card" href="otzyvy.html#o14" draggable="false">
+        <img src="otz/s/ya14.webp" width="560" height="392"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 14)"></a>
+      <a class="oz-card" href="otzyvy.html#o15" draggable="false">
+        <img src="otz/s/ya15.webp" width="560" height="595"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 15)"></a>
+      <a class="oz-card" href="otzyvy.html#o16" draggable="false">
+        <img src="otz/s/ya16.webp" width="560" height="395"
+             loading="lazy" decoding="async" draggable="false"
+             alt="Отзыв о Министерстве новогодних дел на Яндекс Картах, оценка 5 из 5 (скриншот 16)"></a>
+    </div>
+  </div>
+
+  <div class="cr-cont">
+    <div class="oz-send">
+      <a class="zs-btn" href="otzyvy.html"><span class="zs-t">Читать все отзывы</span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ==================== ЭКРАН 20: ФИЛЬМ О ПРОЕКТЕ ====================
+     Один ролик на двадцать минут. Просьба
+     Серёги 10.09.2026. За день экран переехал дважды: собран между короткими
+     роликами и ценами (как на боевом ministrynn.ru), потом за экран условий
+     и бонусов, потом сюда. Устройство, почему поле тёмное и почему классы
+     окна взяты у экрана роликов → блок «ЭКРАН 20: ФИЛЬМ О ПРОЕКТЕ» в стилях
+     и sayt-nn/ustroystvo.md.
+
+     СТИЛИ ЛЕЖАТ НЕ РЯДОМ, а выше по файлу, между блоками экранов 14 и 15:
+     у фильма свой отдельный <style>, а экраны 16-19 держат один общий
+     на четверых, и вклиниться в него отдельным блоком нельзя.
+
+     Меняешь ролик — меняешь `data-rt`, `data-ti`, время в `.vd-time` и обложку.
+     Плеер поднимает общий скрипт «ЭКРАН 14: ЗАПУСК РОЛИКОВ» в конце страницы. -->
+<div class="fl-hold">
+<!-- Блик на шве с белым снежным полем экрана про родителей. Стоит СНАРУЖИ
+     секции: у неё `overflow:hidden`, и изнутри верхнюю половину блика
+     срезало бы. -->
+<div class="fl-blik" aria-hidden="true"></div>
+<section class="fl" id="film" aria-labelledby="flT">
+  <div class="fl-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fl-grain" aria-hidden="true"></div>
+
+  <div class="cr-cont">
+    <h2 class="fl-t" id="flT">Хотите полностью погрузиться в наш мир?<br class="fl-br"> Посмотрите <b><span class="fl-nw">20-минутный</span> фильм</b>&nbsp;о&nbsp;нас!</h2>
+    <p class="fl-lead">У вас сложится полная картина о том, в какую сказку попадут ваши детки.</p>
+
+    <div class="fl-frame">
+      <div class="vd-box">
+        <button class="vd-open" type="button"
+                data-rt="838ecf64473337f103fc545669103258"
+                data-ti="Документальный фильм о Министерстве Новогодних Дел"
+                aria-label="Смотреть документальный фильм о Министерстве Новогодних Дел, 20 минут 19 секунд">
+          <img src="video/film-big.webp?v=1"
+               srcset="video/film-big-900.webp?v=1 900w, video/film-big.webp?v=1 1600w"
+               sizes="(max-width:1200px) 92vw, 1040px"
+               width="1600" height="901"
+               alt="Ведущий с фонарём во дворе площадки, надпись «Фильм о Министерстве Новогодних Дел, новогодняя документалка»"
+               loading="lazy" decoding="async">
+          <span class="vd-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="vd-time" aria-hidden="true">20:19</span>
+        </button>
+      </div>
+      <p class="vd-vpn">Выключите VPN и обновите страницу, если видео не отобразилось!</p>
+    </div>
+
+    <!-- Кнопка прозрачная (вид 2) — выбор Серёги 10.09.2026. Надпись взята
+         с той же кнопки старого сайта. -->
+    <div class="fl-cta">
+      <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+
+<!-- ==================== ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ ====================
+     Просьба Серёги 11.09.2026 («создай ниже всех экран с ответами
+     на вопросы»). Наш ответ странице ministrynn.ru/info. Ниже с 12.09.2026
+     стоит ещё один экран - официальная информация.
+     Устройство, почему поле белое и почему ответы в разметке раскрыты →
+     блок «ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ» в стилях и sayt-nn/ustroystvo.md.
+
+     ВСЕ ВОСЕМНАДЦАТЬ ОТВЕТОВ СНЯТЫ С БОЕВОГО ministrynn.ru/info и отфильтрованы
+     по городу: страница крымская, поэтому максимум детей, адрес и телефоны
+     трансфера тут только крымские. Цифры бонусов сверены с экраном 16 и с
+     business/core/customer-journey.md (раздел 9). Правишь условия - правь
+     сначала в business/.
+
+     СЧЁТЧИКИ В ЧИПАХ написаны и в разметке, и пересчитываются скриптом.
+     В разметке они не для красоты: выключен JS - числа всё равно верные.
+
+     Скрипт экрана - в конце страницы, блок «ЭКРАН 22: ОТВЕТЫ НА ВОПРОСЫ». -->
+
+
+
+<!-- ==================== ЭКРАН 23: ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ ====================
+     Просьба Серёги 12.09.2026: «найди на ministrynn.ru экран с официальной
+     информацией и сделай в самом низу похожий, только красиво, и добавь туда
+     документы, которые там лежат фотографиями». Ставился самым нижним экраном;
+     в тот же день соседняя сессия поставила под ним заявку на светлом
+     и подвал, шов с ними держит их сугроб. Устройство, чем отличается от источника и почему поле
+     тёмное → блок «ЭКРАН 23» в стилях и sayt-nn/ustroystvo.md.
+
+     ДОКУМЕНТЫ - ТЕ ЖЕ ДВА СКАНА, что выложены на боевом ministrynn.ru:
+     уведомление о постановке на учёт ИП (ОГРНИП) и свидетельство о постановке
+     на учёт (ИНН). Сняты оттуда 12.09.2026 и переведены в webp без обрезки
+     и ретуши: документ обязан читаться таким, какой он есть.
+
+     РЕКВИЗИТЫ СВЕРЕНЫ с business/company/founder-info.md. Меняются реквизиты -
+     правь сначала там, сюда переноси.
+
+     Скрипт экрана (крупный просмотр и копирование) - в конце страницы,
+     блок «ЭКРАН 23: ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ». Без него экран остаётся рабочим:
+     сканы видно, реквизиты видно, не работает только увеличение и копирование
+     в один щелчок. -->
+<div class="of-hold">
+  <!-- Блик на шве со светлым полем ответов на вопросы. Стоит СНАРУЖИ секции:
+       у неё `overflow:hidden`, и изнутри верхнюю половину блика срезало бы. -->
+  <div class="of-blik" aria-hidden="true"></div>
+
+
 </div><!-- /.of-hold -->
 
 <!-- Крупный просмотр скана. Лежит в разметке целиком и спрятан `hidden`:
@@ -13448,117 +13060,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
      тот же приём, что на стыке первого и второго экранов.
      Все id внутри свои (sv*): на странице уже две такие формы, и повтор id
      увёл бы клик по метке в чужое поле. -->
-<section class="cr sv" id="apply" aria-labelledby="svT">
-  <div class="cr-snow" aria-hidden="true"></div>
-  <div class="sv-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="cr-cont">
-    <div class="sv-card">
-      <!-- обойма девушки: режет её ноги ровно по нижней кромке экрана.
-           Картинку внутрь кладёт скрипт и только на широком экране -->
-      <div class="sv-devhold" id="svDevHold" aria-hidden="true"></div>
-      <!-- гирлянда на кромке бланка. loading и decoding до src не нужны:
-           картинка стоит в разметке, а не строится скриптом -->
-      <img class="sv-girl" src="v2-sv-girlyanda-1400.webp"
-           srcset="v2-sv-girlyanda-760.webp 760w, v2-sv-girlyanda-1400.webp 1400w, v2-sv-girlyanda.webp 2774w"
-           sizes="(max-width:559px) 150vw, (max-width:1279px) 94vw, min(94vw, 1400px)"
-           width="2774" height="151" loading="lazy" decoding="async" alt="" aria-hidden="true">
-      <p class="sv-eyebrow">Сезон 2026/27 · Крым</p>
-      <h2 class="sv-t" id="svT">Успейте забрать лучшие даты<br class="sv-br"> <b>по цене <span class="zs-mes">сентября</span>!</b></h2>
-      <p class="zs-price">от <b>1290 руб</b> до <b>1690 руб</b> для групп</p>
-      <p class="sv-lede">Мы перезвоним Вам в течение <b>30&nbsp;минут</b>, предложим лучшие даты
-        и цены, а также <b>отправим в <span class="mx">МАХ</span></b> или ТГ
-        шаблон с полным инфо для родительского чата</p>
-
-      <form class="sv-form" id="svForm" novalidate>
-        <div class="sv-grid">
-          <div class="sv-f">
-            <label class="zs-lab" for="svName">Ваше имя</label>
-            <input class="zs-inp" id="svName" name="name" type="text" autocomplete="given-name"
-                   placeholder="Как к вам обращаться" maxlength="60">
-          </div>
-          <div class="sv-f">
-            <label class="zs-lab" for="svPhone">Ваш телефон <span class="zs-req" aria-hidden="true">*</span></label>
-            <input class="zs-inp" id="svPhone" name="phone" type="tel" inputmode="tel"
-                   autocomplete="tel" placeholder="+7 (___) ___-__-__"
-                   aria-describedby="svErrPhone" required>
-            <p class="zs-err" id="svErrPhone" data-for="phone" hidden>Проверьте номер: нужно 11 цифр</p>
-          </div>
-          <!-- город обязателен: от него зависит воронка в CRM. Ярославля и
-               Екатеринбурга нет намеренно - они у партнёра по франшизе -->
-          <div class="sv-f">
-            <label class="zs-lab" for="svCity">Город <span class="zs-req" aria-hidden="true">*</span></label>
-            <select class="zs-inp zs-sel" id="svCity" name="city" aria-describedby="svErrCity" required>
-              <option value="" disabled selected>Выберите город</option>
-              <option>Крым</option>
-              <option>Нижний Новгород</option>
-              <option>Казань</option>
-              <option>Ставрополь</option>
-              <option>Тюмень</option>
-            </select>
-            <p class="zs-err" id="svErrCity" data-for="city" hidden>Выберите город</p>
-          </div>
-          <div class="sv-f sv-f--kind">
-            <span class="zs-lab" id="svKindLab">Как планируете прийти</span>
-            <div class="zs-seg" role="radiogroup" aria-labelledby="svKindLab">
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Индивидуальное">
-                Индивидуально<em>семьёй, с друзьями</em>
-              </label>
-              <label class="zs-opt">
-                <input type="radio" name="visit" value="Групповое">
-                Группой<em>класс, от 20 детей</em>
-              </label>
-            </div>
-            <p class="zs-err" data-for="visit" hidden>Выберите один из двух вариантов</p>
-          </div>
-          <!-- промокод: необязательный, появляется после выбора «Группой». Проверяет его сервер
-               (schedule-app/src/lib/promo-amo.ts), отсюда уезжает как есть -->
-          <div class="sv-f zs-promo" data-zs-promo hidden>
-            <label class="zs-lab" for="svPromo">Промокод</label>
-            <input class="zs-inp" id="svPromo" name="promo" type="text" inputmode="numeric"
-                   autocomplete="off" maxlength="20" placeholder="6 цифр" aria-describedby="svPromoHint">
-            <p class="zs-hint" id="svPromoHint">Прошлогодние промокоды не действуют</p>
-          </div>
-        </div>
-        <div class="sv-send">
-          <button class="zs-btn" type="submit"><span class="zs-t">Оставить заявку</span></button>
-          <p class="zs-fine">Нажимая кнопку, вы соглашаетесь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a>
-            и на звонок от менеджера. Телефон нужен только для связи по заявке.<br><a href="politika-crimea.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
-          <p class="zs-tels"><span>Или позвоните:</span><a href="tel:+79100077949">+7 (910) 007-79-49</a><a href="tel:+79852199920">+7 (985) 219-99-20</a><a href="tel:+79994447569">+7 (999) 444-75-69</a></p>
-        </div>
-        <!-- КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-        <div class="onl-f" data-onl-box hidden>
-          <p class="onl-or" aria-hidden="true">или</p>
-          <button class="zs-btn zs-btn--ghost" type="button" data-onl><span class="zs-t">Купить билет онлайн</span></button>
-          <p class="onl-note"><b>Только для малых семейных групп (сборных)</b> - до&nbsp;15&nbsp;детей из разных семей.
-            Класс и другие организованные группы - через заявку выше.</p>
-        </div>
-        <!-- /КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-      </form>
-
-      <div class="sv-done" id="svDone" tabindex="-1" hidden>
-        <div class="sv-seal seal-alert" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4.6c1.6 0 2.8 1.3 2.7 2.9l-.9 12.1c-.07 1-.86 1.7-1.8 1.7s-1.73-.7-1.8-1.7l-.9-12.1c-.1-1.6 1.1-2.9 2.7-2.9z"/><circle cx="16" cy="26" r="2.5"/></svg>
-        </div>
-        <h3 class="sv-done-h">Внимание! Важно! 👇</h3>
-        <p class="sv-lede mx-big">Чтобы менеджер смог Вам написать (отправить
-          программу, даты, цены, выставить счёт) и держать связь в переписке,
-          <b>запустите бот в <span class="mx">МАХ</span></b>&nbsp;- это
-          официальный канал связи без блокировок и т.д.</p>
-        <!-- Ссылки на бота пока нет: href оставлен заглушкой, адрес подставит
-             скрипт «ССЫЛКА НА БОТА В МАХ» перед </body> - он один на все четыре
-             экрана «заявка принята». Появится адрес - вписать его ТАМ, в одну
-             строку, а не сюда по четырём местам. -->
-        <div class="mx-cta">
-          <a class="zs-btn zs-btn--purple" data-mx-bot href="#" target="_blank" rel="noopener">
-            <span class="zs-t">Перейти в МАХ</span>
-            <i class="pd-i mx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        </div>
-        <p class="mx-note">Также в боте есть ответы на все возможные вопросы</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="family-repeat" id="apply"><a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a></div>
 
 
 <!-- ==================== ПОДВАЛ САЙТА ====================
@@ -13670,7 +13172,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           <ul class="pd-nav">
             <li><a href="#whatawaits">Что ждёт детей</a></li>
             <li><a href="#prices">Цены и даты</a></li>
-            <li><a href="#bonuses">Условия для групп</a></li>
+            <li><a href="#class-visit">Прийти классом</a></li>
             <li><a href="#otzyvy">Отзывы</a></li>
             <li><a href="#faq">Ответы на вопросы</a></li>
             <li><a href="#official">Официальная информация</a></li>
@@ -13695,8 +13197,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 <!-- ==================== ЕДИНАЯ ФОРМА ЗАЯВКИ ====================
      Одно окно на весь сайт. Открывает его любая кнопка с атрибутом data-zs:
 
-       <button class="zs-btn" type="button" data-zs="4-й экран">
-         <span class="zs-t">Оставить заявку</span></button>
+       <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
 
      Значение data-zs — метка места, откуда пришла заявка (уедет менеджеру
      вместе с телефоном). Необязательные атрибуты на кнопке:
@@ -13719,7 +13220,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 
       <!-- шаг 1: сама заявка -->
       <div class="zs-step" data-step="1" id="zsStep1">
-        <h2 class="zs-h" id="zsH">Оставьте заявку</h2>
+        <h2 class="zs-h" id="zsH">Прийти классом</h2>
         <!-- Цены в этом окне нет намеренно (Серёга, 12.09.2026): окно
              открывают кнопки с обещанием ответить лично, и вилка цен рядом
              с таким обещанием его обесценивает. Подробно - в стилях,
@@ -13792,14 +13293,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
           </div>
           <p class="zs-fine">Нажимая кнопку, вы соглашаетесь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a>
             и на звонок от менеджера. Телефон нужен только для связи по заявке.<br><a href="politika-crimea.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
-        <!-- КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
-        <div class="onl-f" data-onl-box hidden>
-          <p class="onl-or" aria-hidden="true">или</p>
-          <button class="zs-btn zs-btn--ghost" type="button" data-onl><span class="zs-t">Купить билет онлайн</span></button>
-          <p class="onl-note"><b>Только для малых семейных групп (сборных)</b> - до&nbsp;15&nbsp;детей из разных семей.
-            Класс и другие организованные группы - через заявку выше.</p>
-        </div>
-        <!-- /КУПИТЬ БИЛЕТ ОНЛАЙН: кнопка в форме -->
+
         </form>
       </div>
 
@@ -16018,8 +15512,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       обработчик один на всю страницу, поэтому новые кнопки достаточно просто
       поставить в разметку, сюда лезть не надо.
 
-        <button class="zs-btn" type="button" data-zs="5-й экран">
-          <span class="zs-t">Оставить заявку</span></button>
+        <a class="zs-btn" href="#prices"><span class="zs-t">Выбрать сеанс</span></a>
 
    2. ФОРМА ПРЯМО В ПОТОКЕ ЭКРАНА. Собрать <form> из тех же полей и позвать:
 
@@ -16424,6 +15917,10 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
       var s3 = document.getElementById('zsStep3'); if (s3) s3.hidden = true;
       win.setAttribute('aria-labelledby', 'zsH');
       if (api) api.reset();
+      var classVisit = form.querySelector('input[value="Групповое"]');
+      if (classVisit) { classVisit.checked = true; classVisit.dispatchEvent(new Event('change', {bubbles:true})); }
+      var classCity = form.querySelector('[name="city"]');
+      if (classCity && !classCity.value) classCity.selectedIndex = 1;
 
       lock();
       ov.hidden = false;
@@ -19179,55 +18676,7 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 }
 </style>
 
-<aside class="pz" id="pz" aria-labelledby="pzH" hidden>
-  <div class="pz-sky" aria-hidden="true"><i></i><i></i></div>
-  <button class="pz-x" type="button" id="pzX" aria-label="Закрыть">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-  </button>
 
-  <!-- шаг 1: телефон -->
-  <div id="pzStep1">
-    <div class="pz-top">
-      <span class="pz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-      <p class="pz-h" id="pzH"><em>Перезвоним</em> и пришлём предложение</p>
-    </div>
-    <p class="pz-sub">Оставьте номер - менеджер позвонит <b class="nw">в течение 30&nbsp;минут</b>,
-      подберёт лучшие даты и цены и пришлёт предложение</p>
-    <!-- Город в форме скрытый: его ставит скрипт ниже из списка городов окна
-         заявки этой страницы. Строку согласия со ссылками он же копирует оттуда. -->
-    <form class="pz-form" id="pzForm" novalidate>
-      <input type="hidden" name="city" value="">
-      <label class="pz-sr" for="pzPhone">Ваш телефон</label>
-      <input class="zs-inp" id="pzPhone" name="phone" type="tel" inputmode="tel"
-             autocomplete="tel" placeholder="+7 (___) ___-__-__"
-             aria-describedby="pzErr" required>
-      <p class="zs-err" id="pzErr" data-for="phone" hidden>Проверьте номер: нужно 11 цифр</p>
-      <div class="pz-send">
-        <button class="zs-btn zs-btn--full" type="submit">
-          <span class="zs-t">Перезвоните мне</span></button>
-      </div>
-    </form>
-  </div>
-
-  <!-- шаг 2: заявка принята -->
-  <div id="pzStep2" hidden>
-    <div class="pz-ok">
-      <span class="pz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <p class="pz-h" id="pzH2">Заявка принята!</p>
-    </div>
-    <p class="pz-sub">Менеджер позвонит <b class="nw">в течение 30&nbsp;минут</b>. Чтобы он прислал
-      предложение письменно, <b>запустите бот в <span class="mx">МАХ</span></b></p>
-    <!-- адрес бота (свой у каждого города) ставит скрипт «ССЫЛКА НА БОТА В МАХ» ниже -->
-    <div class="mx-cta">
-      <a class="zs-btn zs-btn--purple" data-mx-bot href="#" target="_blank" rel="noopener">
-        <span class="zs-t">Перейти в МАХ</span>
-        <i class="pd-i mx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></i></a>
-    </div>
-  </div>
-</aside>
 
 <script>
 /* ==================== ОКНО «ПЕРЕЗВОНИМ» ====================
