@@ -9223,8 +9223,8 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
 @media(max-width:600px){ .zs-tels > span{flex-basis:100%} }
 </style>
 <!-- /ТЕЛЕФОНЫ ГОРОДА -->
-<link rel="stylesheet" href="family-tickets.css?v=calendar3">
-<script defer src="family-tickets.js?v=calendar3"></script>
+<link rel="stylesheet" href="family-tickets.css?v=jan4">
+<script defer src="family-tickets.js?v=jan4"></script>
 </head>
 <body>
 
@@ -9897,40 +9897,48 @@ html.zs-lock .nav{margin-right:var(--zs-sbw,0px)}
      Большое окно заявки поверх ночного неба. Поля и кнопка — из единого блока
      заявки (.zs-*), логику отправки даёт window.zsBind — своей у экрана нет. -->
 <div id="book"><section id="prices" class="family-tickets" data-family-city="crimea" aria-labelledby="family-heading"><div class="family-inner">
-<h2 id="family-heading">Купите билеты онлайн в комфортную сборную группу от одного ребенка</h2>
-<p class="family-intro" hidden>В декабре мест нет. Остались только январские каникулы.</p>
+<h2 id="family-heading"><span class="cr-red">Купите билеты онлайн</span> <span>в комфортную сборную группу <span class="family-min">(от 1 ребенка)</span></span></h2>
+<p class="family-intro" hidden></p>
 <p class="family-status" role="status">Загружаем расписание…</p>
 <button type="button" class="family-retry" hidden>Обновить расписание</button>
-<a class="family-jump" href="#family-all" hidden></a>
 <div class="family-board">
-  <div class="family-overview" hidden>
-    <h3>Календарь сеансов</h3>
-    <ul class="family-key" aria-label="Обозначения в календаре">
-      <li><i class="is-open"></i>Есть детские билеты</li><li><i class="is-group"></i>Весь день занят группами</li>
-      <li><i class="is-closed"></i>Нет семейной продажи</li><li><i class="is-adult"></i>Только взрослые места</li><li class="family-sale-key" hidden><b>✦</b>Есть акция</li>
-    </ul>
-    <p class="family-calendar-note">Под датой указано, сколько сеансов занято группами из общего числа.</p>
-    <p class="family-calendar-warning" hidden>Данные по группам временно недоступны.</p>
-    <div class="family-months"></div>
-  </div>
+  <div class="family-months" hidden></div>
   <div class="family-offers" id="family-all">
-    <div class="family-offer-head"><h3>Доступные сеансы</h3><span class="family-offer-count"></span></div>
+    <div class="family-offer-head" hidden><h3>Выберите сеанс</h3><span class="family-offer-count"></span></div>
+    <p class="family-group-days" hidden></p>
     <div class="family-grid"></div>
     <details class="family-adult-days" hidden><summary>Сеансы только со взрослыми местами</summary><p>На отдельных сеансах взрослый билет можно купить самостоятельно. Для докупки укажите телефон предыдущего заказа.</p><div class="family-adult-list"></div></details>
   </div>
 </div>
 <div class="family-links"><a class="family-fallback" href="https://slots.ministrynewyear.ru/bilety/crimea">Открыть онлайн-кассу</a> <a href="tel:+79100077949">Позвонить в Министерство</a></div>
 <div class="family-links"><a class="zs-btn zs-btn--ghost" href="#class-visit"><span class="zs-t">Прийти классом</span></a></div>
-<dialog class="family-dialog ym-hide-content" aria-labelledby="family-time"><button type="button" class="family-close" aria-label="Закрыть">×</button>
-<h2 id="family-time">Ваш сеанс</h2><p>Семейная экскурсия в Крыму</p>
-<form><div class="family-counts"><label>Детей<select name="kids"></select></label><label>Взрослых<select name="adults"></select></label></div>
-<p class="family-detail"></p><p class="family-total" aria-live="polite"></p>
+<dialog class="family-dialog ym-hide-content" aria-labelledby="family-form-heading" aria-describedby="family-form-info"><button type="button" class="family-close" aria-label="Закрыть">×</button>
+<h2 id="family-form-heading">Здесь Вы можете купить билеты онлайн без менеджера</h2>
+<p id="family-form-info">После оплаты электронный билет с QR-кодом и чек придет Вам на почту</p>
+<p class="family-selection"><span>Семейная экскурсия в Крыму</span><strong id="family-time"></strong><small class="family-inventory"></small></p>
+<form>
+<div class="family-counts">
+  <label>Дети<select name="kids"></select><small class="family-kid-price"></small></label>
+  <label>Взрослые<select name="adults"></select><small class="family-adult-price"></small></label>
+</div>
+<p class="family-ages">Программа для детей 4–11 лет. Малыши до 2 лет проходят бесплатно на руках у взрослого.</p>
+<details class="family-pricing"><summary>Как считается билет второго взрослого?</summary><p></p></details>
+<p class="family-detail" hidden></p>
+<ul class="family-breakdown" aria-label="Расчёт стоимости"></ul>
+<p class="family-total" aria-live="polite"></p><p class="family-rise" hidden></p>
 <label>Ваше имя<input name="buyer" maxlength="60" minlength="2" autocomplete="given-name" required></label>
-<label>Телефон<input type="tel" name="phone" maxlength="30" autocomplete="tel" required></label>
-<label>Почта для билетов<input type="email" name="email" maxlength="120" autocomplete="email" required></label>
+<label>Телефон<input type="tel" name="phone" maxlength="24" autocomplete="tel" required></label>
+<label>Почта для билетов и чека<input type="email" name="email" maxlength="120" autocomplete="email" required></label>
 <label class="family-trap" aria-hidden="true">Сайт<input name="website" autocomplete="off" tabindex="-1"></label>
-<label class="family-consent"><input type="checkbox" name="consent" required> Соглашаюсь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a> для оформления билетов и связи по заявке.</label>
-<p role="alert"></p><button class="zs-btn" type="submit"><span class="zs-t">Перейти к оплате</span></button></form></dialog>
+<label class="family-consent"><input type="checkbox" name="emailOk" required> <span>Проверил почту<span class="family-email-value"></span>. Адрес указан верно.</span></label>
+<label class="family-consent"><input type="checkbox" name="gorodOk" required> <span>Подтверждаю, что покупаю билеты <b class="family-where"></b>. <span class="family-venue"></span> <a href="https://slots.ministrynewyear.ru/bilety">Другой город</a></span></label>
+<label class="family-consent"><input type="checkbox" name="offerOk" required> <span>Соглашаюсь с условиями <a class="family-offer-link" href="https://mnd-nn.ru/oferta-bilety.html" target="_blank" rel="noopener">оферты на покупку билетов</a>.</span></label>
+<label class="family-consent"><input type="checkbox" name="consent" required> <span>Соглашаюсь на <a href="soglasie-crimea.html" target="_blank" rel="noopener">обработку персональных данных</a>. <a class="family-policy-link" href="politika-crimea.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</span></label>
+<p class="family-payment-help"><strong>Перед оплатой выключите VPN.</strong> Если страница оплаты не открывается, подключитесь к Wi-Fi и откройте её в Яндекс Браузере.</p>
+<p role="alert"></p>
+<button class="zs-btn" type="submit"><span class="zs-t">Перейти к оплате</span></button>
+<p class="family-payment-terms">В кассе можно применить промокод. После оформления заказа места будут ждать оплаты до 30 минут.</p>
+</form></dialog>
 </div></section></div>
 
 

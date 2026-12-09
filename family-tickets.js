@@ -41,45 +41,31 @@
     }
     return [...days.values()].sort((a,b) => a.date.localeCompare(b.date));
   }
-  function dayCell(date, number, d) {
-    const available = !!d?.family.length, adult = !!d?.adult.length;
-    const full = d?.total > 0 && d.groups === d.total;
-    const kind = available ? 'open' : adult ? 'adult' : full ? 'group' : d ? 'closed' : 'outside';
-    const node = el(available || adult ? 'a' : 'span', undefined, 'family-cell is-'+kind);
-    const label = [dateFormat.format(new Date(date+'T12:00:00Z'))];
-    if (available || adult) {
-      node.href = '#family-'+(available ? 'day-' : 'adult-')+date;
-      if (adult && !available) node.onclick=() => {adultSection.open=true;};
-      label.push(available ? 'Семейных сеансов с детскими местами '+d.family.length : 'Остались только взрослые места');
-    } else label.push(full ? 'Все сеансы заняты организованными группами' :
-      d ? 'Семейных билетов в продаже нет' : calendar && date<calendar.today ? 'Дата прошла' : 'Нет данных о сеансах');
-    node.append(el('span',String(number),'family-cell-number'));
-    if (available && d.family.some(discounted)) {
-      node.classList.add('has-sale');
-      label.push('Есть акционный сеанс');
-    }
-    if (d && d.total !== null) {
-      node.append(el('small',d.groups+'/'+d.total,'family-cell-count'));
-      label.push('Группами занято '+d.groups+' из '+d.total+' сеансов');
-    }
-    node.title=label.join('. '); node.setAttribute('aria-label',node.title);
-    return node;
-  }
-  function monthBlock(key, data) {
+  function decemberCalendar(key, byDate) {
     const [year, month] = key.split('-').map(Number);
-    const first = new Date(Date.UTC(year,month-1,1));
     const section = el('section',undefined,'family-month');
-    const heading = el('h4',monthFormat.format(first).replace(/\s*г\.$/,''));
-    section.append(heading);
-    const cells = el('div',undefined,'family-month-grid');
-    for (const w of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']) cells.append(el('span',w,'family-weekday'));
-    for (let i=0;i<(first.getUTCDay()+6)%7;i++) cells.append(el('span'));
-    const numberOfDays = new Date(Date.UTC(year,month,0)).getUTCDate();
-    for (let n=1;n<=numberOfDays;n++) {
+    const caption = el('div',undefined,'family-month-caption');
+    const monthStart = new Date(Date.UTC(year,month-1,1));
+    caption.append(el('h3',monthFormat.format(monthStart).replace(/\s*г\.$/,'')));
+    const hasFamily = [...byDate.values()].some(d => d.date.startsWith(key) && d.family.length);
+    caption.append(el('p',hasFamily ? 'Выберите свободную дату' : 'Нет детских мест','family-month-state'));
+    section.append(caption);
+    const grid = el('div',undefined,'family-month-grid');
+    for (const w of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']) grid.append(el('span',w,'family-weekday'));
+    for (let i=0; i<(monthStart.getUTCDay()+6)%7; i++) grid.append(el('span'));
+    for (let n=1; n<=31; n++) {
       const date=key+'-'+String(n).padStart(2,'0');
-      cells.append(dayCell(date,n,data.get(date)));
+      const day=byDate.get(date);
+      const available=!!day?.family.length;
+      const cell=el(available?'a':'span',String(n),'family-cell '+(available?'is-open':'is-full'));
+      const label=[dateFormat.format(new Date(date+'T12:00:00Z')),available?'есть детские билеты':'нет детских мест'];
+      if (day?.groups) label.push('группами занято '+day.groups+' из '+day.total+' сеансов');
+      if (available) cell.href='#family-day-'+date;
+      cell.title=label.join(', '); cell.setAttribute('aria-label',cell.title);
+      grid.append(cell);
     }
-    section.append(cells); return section;
+    section.append(grid);
+    return section;
   }
   function ticketPrice(count,price,old) {
     const block=el('div',undefined,'family-fare');
@@ -94,7 +80,7 @@
     section.id='family-'+(adult?'adult-':'day-')+d.date;
     const head=el('div',undefined,'family-date-head');
     head.append(el('h4',times[0].dateText));
-    if (d.groups>0) head.append(el('small','Группами занято '+d.groups+' из '+d.total+' сеансов'));
+    if (d.groups>0) head.title='Группами занято '+d.groups+' из '+d.total+' сеансов';
     section.append(head);
     const labels=el('div',undefined,'family-time-row family-table-head');
     for (const text of ['Начало','Детский','Взрослый','']) labels.append(el('span',text));
@@ -113,28 +99,29 @@
     return section;
   }
   function render() {
-    const days=collectDays(), byDate=new Map(days.map(d=>[d.date,d]));
-    const available=days.filter(d=>d.family.length), adults=days.filter(d=>d.adult.length);
-    const count=available.reduce((sum,d)=>sum+d.family.length,0);
-    const keys=[...new Set(days.map(d=>d.date.slice(0,7)))];
-    months.replaceChildren(...keys.map(k=>monthBlock(k,byDate)));
-    root.querySelector('.family-calendar-warning').hidden=!!calendar;
-    root.querySelector('.family-calendar-note').hidden=!calendar;
-    root.querySelector('.family-sale-key').hidden=!slots.some(x=>x.kidsLeft && discounted(x));
-    const jump=root.querySelector('.family-jump');
-    jump.hidden=!count;
-    jump.textContent='Все сеансы с детскими местами ('+count+') ↓';
-    root.querySelector('.family-overview').hidden=!days.length;
-    root.querySelector('.family-offer-count').textContent=count ?
-      count+' '+plural(count,'сеанс','сеанса','сеансов')+' на '+available.length+' '+plural(available.length,'дату','даты','дат') : 'Детских мест пока нет';
-    const intro=root.querySelector('.family-intro');
+    const days=collectDays();
+    const available=days.filter(d=>d.family.length);
+    const adults=days.filter(d=>d.adult.length);
     const today=calendar?.today || new Date().toISOString().slice(0,10);
-    const janYear=Number(today.slice(0,4))+1;
-    const holidays=today.slice(5,7)==='12' && available.length && available.every(d=>d.date.startsWith(janYear+'-01-') && Number(d.date.slice(8))<=10);
-    intro.textContent=holidays ? 'В декабре мест нет. Остались только январские каникулы.' :
-      count ? 'Выберите удобный сеанс для вашей семьи.' : 'Сейчас детских билетов в продаже нет.';
-    intro.hidden=false;
+    const monthKeys=new Set(days.filter(d=>d.date.slice(5,7)==='12').map(d=>d.date.slice(0,7)));
+    if (today.slice(5,7)==='12') monthKeys.add(today.slice(0,7));
+    const byDate=new Map(days.map(d=>[d.date,d]));
+    months.replaceChildren(...[...monthKeys].sort().map(key=>decemberCalendar(key,byDate)));
+    months.hidden=!monthKeys.size;
+
+    const holidays=available.length && available.every(d=>d.date.slice(5,7)==='01' && Number(d.date.slice(8))<=10);
+    const intro=root.querySelector('.family-intro');
+    intro.textContent=holidays ? 'Остались только январские каникулы.' : '';
+    intro.hidden=!holidays;
+    const count=available.reduce((total,d)=>total+d.family.length,0);
+    root.querySelector('.family-offer-count').textContent=count ? count+' '+plural(count,'сеанс','сеанса','сеансов') : '';
+    root.querySelector('.family-offer-head').hidden=!count;
     list.replaceChildren(...available.map(d=>dayList(d,false)));
+
+    const groupDays=days.filter(d=>d.date.slice(5,7)!=='12' && d.total>0 && d.total===d.groups && !d.family.length);
+    const note=root.querySelector('.family-group-days');
+    note.textContent=groupDays.length ? 'Организованными группами заняты '+groupDays.map(d=>dateFormat.format(new Date(d.date+'T12:00:00Z'))).join(', ')+'.' : '';
+    note.hidden=!groupDays.length;
     adultSection.hidden=!adults.length;
     adultSection.querySelector('.family-adult-list').replaceChildren(...adults.map(d=>dayList(d,true)));
   }
@@ -148,12 +135,46 @@
     const past=!k && !x.adultOnlyOpen ? a : 0;
     const extra=Math.max(0, Math.max(0,x.kidsLeft-k-x.adultsLeft+a) - Math.max(0,x.kidsLeft-x.adultsLeft+past));
     const second=x.vtoroyPrice ?? (x.kidPrice+x.adultPrice);
-    detail.textContent=extra ? 'Вторых взрослых по ' + rub(second) + ': ' + extra + '.' :
-      (!k && !x.adultOnlyOpen ? 'Для докупки укажите телефон предыдущей покупки. Касса проверит стоимость.' : '');
+    const standalone=!k && x.adultOnlyOpen;
+    const topUp=!k && !standalone;
+    let note='';
+    if (topUp) note='Для докупки укажите телефон предыдущей покупки на этот сеанс. Касса учтёт уже купленные детские билеты и уточнит сумму до оплаты.';
+    else if (standalone) note='Этот взрослый билет можно купить отдельно, без детского билета и предыдущего заказа.';
+    else if (extra) note='Второй взрослый занимает место ещё одной семьи. Такой билет на этот сеанс стоит '+rub(second)+'.';
+    else if (a>k) note='Для второго взрослого есть свободное взрослое место по обычной цене.';
+    detail.textContent=note; detail.hidden=!note;
+    const familyRate=second===x.kidPrice+x.adultPrice ? 'Цена складывается из детского и взрослого билетов и составляет '+rub(second)+'.' :
+      'На выбранный сеанс для такого взрослого действует отдельная цена '+rub(second)+'.';
+    form.querySelector('.family-pricing p').textContent='К каждому ребёнку один сопровождающий может пройти за '+rub(x.adultPrice)+'. Второй взрослый платит столько же, пока есть отдельные свободные взрослые места. Если он занимает место, куда могла бы прийти ещё одна семья с ребёнком, билет стоит дороже. '+familyRate;
+    const capacity=Number.isInteger(x.kidsCap) && x.kidsCap>0 ? ' из '+x.kidsCap : '';
+    dialog.querySelector('.family-inventory').textContent='Свободно детских мест — '+x.kidsLeft+capacity+', взрослых — '+x.adultsLeft+'.';
+    form.querySelector('.family-kid-price').textContent=rub(x.kidPrice)+' за билет';
+    form.querySelector('.family-adult-price').textContent=rub(x.adultPrice)+' за сопровождающего. Можно без взрослых.';
+    const rows=[];
+    for (const [label,num,price] of [['Детский',k,x.kidPrice],[standalone?'Взрослый':'Взрослый по обычной цене',a-extra,x.adultPrice],['Второй взрослый',extra,second]]) {
+      if (!num) continue;
+      const row=el('li'); row.append(el('span',label+' × '+num),el('b',rub(num*price))); rows.push(row);
+    }
+    form.querySelector('.family-breakdown').replaceChildren(...rows);
     const total=k*x.kidPrice+a*x.adultPrice+extra*(second-x.adultPrice);
     cost.textContent='Итого ' + rub(total); return total;
   }
+  let checkedEmail='';
+  function emailChanged() {
+    const value=fields.email.value.trim();
+    if (value!==checkedEmail) fields.emailOk.checked=false;
+    form.querySelector('.family-email-value').textContent=value ? ' — '+value : '';
+  }
+  fields.email.addEventListener('input',emailChanged);
+  fields.email.addEventListener('change',emailChanged);
+  fields.emailOk.onchange=() => {
+    if (fields.emailOk.checked && !fields.email.reportValidity()) fields.emailOk.checked=false;
+    checkedEmail=fields.emailOk.checked ? fields.email.value.trim() : '';
+    emailChanged();
+  };
   function open(x) {
+    emailChanged();
+    form.querySelector('.family-pricing').open=false;
     selected=x;
     // Keep an identical retry on Back/reload attached to the original lead.
     const cacheKey='mnd-family-attempt-'+city+'-'+x.id;
@@ -164,7 +185,7 @@
       else sessionStorage.setItem(cacheKey,JSON.stringify({id:attempt,until:Date.now()+900000}));
     } catch { /* Memory-only checkout still works with storage disabled. */ }
      error.textContent='';
-    dialog.querySelector('h2').textContent=x.dateText + ' · ' + x.time;
+    dialog.querySelector('#family-time').textContent=x.dateText + ' · ' + x.time;
     quantities(fields.kids,x.kidsLeft,Math.min(1,x.kidsLeft));
     quantities(fields.adults,x.adultsLeft,Math.min(1,x.adultsLeft));
     amount(); dialog.showModal(); goal('family_slot');
@@ -178,6 +199,15 @@
       const res=await fetch(HOST+'/api/public/sbor/seansy?calendar=1&city='+city,{cache:'no-store',signal:window.AbortSignal?.timeout?.(15000)});
       if (!res.ok) throw Error();
       const data=await res.json();
+      const g=data.gorod;
+      if (!g || g.code!==city || !g.vGorode || !g.ploshchadka) throw Error();
+      const where=form.querySelector('.family-where'), venue=form.querySelector('.family-venue');
+      if (where.textContent!==g.vGorode || venue.textContent!==g.ploshchadka) fields.gorodOk.checked=false;
+      where.textContent=g.vGorode; venue.textContent=g.ploshchadka;
+      const offer=form.querySelector('.family-offer-link');
+      if (g.oferta && offer.href!==g.oferta) {fields.offerOk.checked=false;offer.href=g.oferta;}
+      const rise=form.querySelector('.family-rise');
+      rise.hidden=!data.povyshenie;rise.textContent=data.povyshenie ? data.povyshenie+'. Цена фиксируется при оформлении заказа.' : '';
       calendar=data.calendar || null;
       slots=(data.enabled ? data.seansy : [])
         .sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
@@ -202,6 +232,8 @@
   }
   form.addEventListener('submit',async e => {
     e.preventDefault(); if (!selected || sending) return;
+    emailChanged();
+    if (!form.reportValidity()) return;
     const kids=Number(fields.kids.value), adults=Number(fields.adults.value);
     const phone=fields.phone.value.trim(), digits=phone.replace(/\D/g,'');
     if (!kids && !adults) { error.textContent='Выберите хотя бы один билет.';return; }
@@ -211,7 +243,7 @@
       const page=new URL(location.pathname,location.origin);
       for (const [key,value] of new URLSearchParams(location.search)) if (key.startsWith('utm_')) page.searchParams.set(key,value.slice(0,100));
       const body={family:true,requestId:attempt,visit:'Индивидуальное',source:'Семейные билеты на сайте',city,slot:selected.id,
-        kids,adults,total:amount(),name:fields.buyer.value.trim(),phone,email:fields.email.value.trim(),consent:fields.consent.checked,hp:fields.website.value,page:page.href};
+        kids,adults,total:amount(),name:fields.buyer.value.trim(),phone,email:fields.email.value.trim(),consent:fields.consent.checked,emailOk:fields.emailOk.checked,gorodOk:fields.gorodOk.checked,offerOk:fields.offerOk.checked,hp:fields.website.value,page:page.href};
       const res=await fetch(HOST+'/api/public/site-leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:window.AbortSignal?.timeout?.(45000)});
       const j=await res.json();
       if (!res.ok || !j.transfer) {
